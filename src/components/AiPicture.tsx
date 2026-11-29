@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { H, PICTURES, W } from "@/ai-pictures";
+import { useEffect, useRef, useState } from "react";
+import { H, PICTURES, setFace, W } from "@/ai-pictures";
 
 const ABOUT: Record<keyof typeof PICTURES, { th: string; en: string }> = {
   story: { th: "เส้นเวลาปี 2012 ถึง 2026 ของเหตุการณ์สำคัญด้าน AI ที่มีที่มากำกับในฉากต่างๆ", en: "A line of years, 2012 to 2026, of the AI events cited in the scenes" },
@@ -19,17 +19,28 @@ const ABOUT: Record<keyof typeof PICTURES, { th: string; en: string }> = {
 /** one of the lifelike moving pictures of the AI show, drawn for the moment t */
 export function AiPicture({ name, t, english }: { name: keyof typeof PICTURES; t: number; english: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  // drawn again when the picture changes size on screen (a dialog has none until it opens) or a typeface arrives
+  const [again, setAgain] = useState(0);
+  useEffect(() => {
+    const redraw = () => setAgain((n) => n + 1);
+    const watch = new ResizeObserver(redraw);
+    watch.observe(canvas.current!);
+    const face = getComputedStyle(canvas.current!).fontFamily;
+    for (const weight of [400, 700, 800, 900]) void document.fonts.load(`${weight} 16px ${face}`, "กA").then(redraw, () => {});
+    return () => watch.disconnect();
+  }, []);
   useEffect(() => {
     const sheet = canvas.current!;
-    // as sharp as the screen it is shown on, within reason
-    const ratio = Math.min(2, Math.max(1, (sheet.clientWidth * (devicePixelRatio || 1)) / W));
+    // as many dots as the screen really has, within reason
+    const ratio = Math.min(3, Math.max(1, (sheet.clientWidth * (devicePixelRatio || 1)) / W));
     if (sheet.width !== Math.round(W * ratio)) {
       sheet.width = Math.round(W * ratio);
       sheet.height = Math.round(H * ratio);
     }
     const pen = sheet.getContext("2d")!;
-    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+    pen.setTransform(sheet.width / W, 0, 0, sheet.height / H, 0, 0);
+    setFace(getComputedStyle(sheet).fontFamily);
     PICTURES[name](pen, t, english);
-  }, [name, t, english]);
+  }, [name, t, english, again]);
   return <canvas ref={canvas} className="ai-picture" role="img" aria-label={ABOUT[name][english ? "en" : "th"]} />;
 }

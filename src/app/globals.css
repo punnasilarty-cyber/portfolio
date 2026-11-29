@@ -2693,7 +2693,8 @@ body.is-presenting .about {
   padding: 0;
   border: 0;
   background: #000;
-  color: #dbe3f0;
+  color: #f2f5fb;
+  text-rendering: optimizeLegibility;
 }
 /* the dark side is told apart by its colour alone */
 .ai.is-dark[open] {
@@ -2717,7 +2718,7 @@ body.is-presenting .about {
   min-height: 100%;
   margin: 0 auto;
   padding: 0.75rem 1rem;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 .ai-bar {
   display: flex;
@@ -2758,7 +2759,8 @@ body.is-presenting .about {
   font-weight: 900;
   line-height: 1.35;
   text-align: center;
-  text-shadow: 0 0 8px #000;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
 }
 /* a short rule of light under each title */
 .ai h2::after {
@@ -2770,20 +2772,12 @@ body.is-presenting .about {
   border-radius: 3px;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--a2) 55%, transparent), transparent);
 }
-.ai-lead,
-.ai-now,
-.ai-beats dl,
-.ai-photo figcaption,
-.ai small {
-  /* words that lie straight on the sky keep a dark edge against the stars */
-  text-shadow:
-    0 0 6px #000,
-    0 0 14px #000;
-}
 .ai-lead {
   margin-top: -0.6rem;
-  color: #c3d0e8;
+  color: #dfe7f7;
+  font-size: 1.2rem;
   text-align: center;
+  text-wrap: balance;
   font-size: 1.1rem;
 }
 .ai-stage {
@@ -2821,7 +2815,7 @@ body.is-presenting .about {
 }
 .ai-meter {
   margin-top: 0.4rem;
-  color: #b6c4de;
+  color: #d3ddf1;
   font-size: 0.9rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -2841,7 +2835,7 @@ body.is-presenting .about {
   background: #070b15;
 }
 .ai-steps small {
-  color: #b6c4de;
+  color: #d3ddf1;
   font-size: 0.9rem;
 }
 .ai-steps b {
@@ -2892,7 +2886,7 @@ body.is-presenting .about {
   border: 1px solid #2c3a5c;
   border-radius: 10px;
   background: #05080f;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   line-height: 1.4;
   cursor: pointer;
 }
@@ -2907,7 +2901,7 @@ body.is-presenting .about {
   min-height: 3.4em;
   padding-left: 0.85rem;
   border-left: 4px solid var(--a2);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
 }
 .ai-now strong {
   display: block;
@@ -2916,8 +2910,8 @@ body.is-presenting .about {
 .ai-beats dl {
   display: grid;
   gap: 0.35rem;
-  color: #c3d0e8;
-  font-size: 0.95rem;
+  color: #dfe7f7;
+  font-size: 1.05rem;
 }
 .ai-beats dt {
   display: inline;
@@ -2947,13 +2941,13 @@ body.is-presenting .about {
 }
 .ai-photo figcaption {
   margin-top: 0.5rem;
-  color: #c3d0e8;
+  color: #dfe7f7;
   text-align: center;
   font-size: 0.95rem;
 }
 .ai-photo figcaption span {
   display: block;
-  color: #9fb0d0;
+  color: #bccae6;
   font-size: 0.8rem;
 }
 .ai-photo a {
@@ -2982,17 +2976,19 @@ body.is-presenting .about {
 }
 .ai-wow p {
   margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+  text-wrap: pretty;
 }
 .ai-wow a {
-  color: #a9bbdd;
-  font-size: 0.85rem;
+  color: #c6d4f0;
+  font-size: 0.9rem;
   text-decoration: underline;
 }
 
 /* daylight in the drawings and photographs is turned down to sit with the dark page */
 .ai-stage > .ai-picture,
 .ai-photo img {
-  filter: brightness(0.8);
+  filter: brightness(0.92);
 }
 
 /* what really happened, and how it works */
@@ -3002,6 +2998,13 @@ body.is-presenting .about {
   border: 1px solid #1c2538;
   border-radius: 14px;
   background: linear-gradient(160deg, #090e1c, #02040a 70%) #04070e;
+}
+.ai-fact p,
+.ai-fact li,
+.ai-more li,
+.ai-more p {
+  font-size: 1.05rem;
+  text-wrap: pretty;
 }
 .ai-fact {
   border-color: #4a3b18;
@@ -3027,7 +3030,7 @@ body.is-presenting .about {
 }
 .ai-fact a {
   color: #cfae66;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   text-decoration: underline;
   overflow-wrap: anywhere;
 }
@@ -3084,11 +3087,11 @@ body.is-presenting .about {
 @media (max-width: 40rem) {
   .ai-controls button {
     padding-inline: 0.6rem;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
   }
 }
 .ai small {
-  color: #93a4c4;
+  color: #b4c2de;
   font-size: 0.8rem;
   text-align: center;
 }

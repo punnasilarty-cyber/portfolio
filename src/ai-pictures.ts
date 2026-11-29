@@ -9,8 +9,13 @@ export type Painter = (pen: Pen, t: number, english: boolean) => void;
 export const W = 640;
 export const H = 360;
 const TAU = Math.PI * 2;
-const MONO = "ui-monospace, Consolas, monospace";
-const SANS = "system-ui, 'Segoe UI', sans-serif";
+let MONO = "ui-monospace, Consolas, monospace";
+let SANS = "system-ui, sans-serif";
+/** draws the words in the page's own typeface; a canvas does not inherit it */
+export function setFace(face: string) {
+  SANS = `${face}, system-ui, sans-serif`;
+  MONO = `ui-monospace, Consolas, ${face}, monospace`;
+}
 
 const between = (from: number, to: number, t: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 const ease = (x: number) => x * x * (3 - 2 * x);
