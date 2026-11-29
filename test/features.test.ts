@@ -18,7 +18,7 @@ test("secret words are noticed at the end of what was typed", () => {
 test("the found list survives damage and never counts twice", () => {
   assert.deepEqual(readFound('["matrix","matrix","nothing","terminal"]'), ["terminal", "matrix"]);
   for (const bad of [null, "", "{", '{"a":1}', "5"]) assert.deepEqual(readFound(bad), []);
-  assert.equal(SECRETS.length, 5);
+  assert.equal(SECRETS.length, 4);
 });
 
 test("search needs every word, in any order and case", () => {
@@ -35,11 +35,12 @@ test("slides stop at both ends", () => {
 
 test("the terminal opens features, and keeps the secret ones out of help", () => {
   const facts = { english: true, about: [], education: [], projects: [], contacts: [] };
-  for (const name of ["present", "matrix", "blackhole", "psychic", "rewind", "blast", "glass", "hack", "universe", "teach", "xray", "tour", "read", "voice", "easy"]) assert.equal(answer(name, facts).open, name);
+  for (const name of ["present", "matrix", "blackhole", "psychic", "blast", "glass", "hack", "universe", "teach", "xray", "tour", "read", "voice", "easy"]) assert.equal(answer(name, facts).open, name);
   const help = answer("help", facts).lines.join(" ");
   assert.ok(help.includes("present") && !help.includes("matrix"));
-  // the ID card is hidden for now
+  // the ID card and the rewind are hidden for now
   assert.equal(answer("card", facts).open, undefined);
+  assert.equal(answer("rewind", facts).open, undefined);
 });
 
 test("a pulled piece starts at home and ends in the hole", () => {

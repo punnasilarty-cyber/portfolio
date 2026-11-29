@@ -35,5 +35,6 @@ test("every grain leaves from home and is back at the end", () => {
     assert.ok(Math.abs(spread(BLAST_LASTS, delay)) < 1e-9);
   }
   assert.ok(power(0) < power(0.7) && power(0.7) < power(9) && power(9) === 1);
-  assert.ok(wordTyped("xrewind") === "rewind" && wordTyped("blast") === "blast");
+  // the rewind is hidden, so its word does nothing
+  assert.ok(wordTyped("xrewind") === undefined && wordTyped("blast") === "blast");
 });

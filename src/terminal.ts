@@ -51,7 +51,6 @@ export function answer(input: string, facts: Facts): Answer {
     case "matrix":
     case "blackhole":
     case "psychic":
-    case "rewind":
     case "blast":
     case "glass":
     case "hack":

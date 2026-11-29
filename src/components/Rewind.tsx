@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { foundSecret, onFeature } from "@/features";
+import { onFeature } from "@/features";
 import { useLang } from "@/i18n";
 import { rewindAt, rewindBeats, rewindLasts } from "@/rewind";
 import { useSite } from "@/site-store";
@@ -10,6 +10,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const SIGN = { hold: "▶", back: "◀◀", forward: "▶▶", home: "●" };
 
 /** the tape runs backward through the school years, stopping at each school, then returns to today */
+/** hidden at the owner's request: nothing mounts or opens it */
 export function Rewind() {
   const [on, setOn] = useState(false);
   useEffect(() => onFeature("rewind", () => setOn(true)), []);
@@ -32,7 +33,6 @@ function Tape({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     if (!dialog.current!.open) dialog.current!.showModal();
-    foundSecret("rewind");
   }, []);
 
   useEffect(() => {

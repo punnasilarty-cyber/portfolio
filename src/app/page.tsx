@@ -23,7 +23,6 @@ import { Menu } from "@/components/Menu";
 import { NavSlide } from "@/components/NavSlide";
 import { Blackhole } from "@/components/Blackhole";
 import { Blast } from "@/components/Blast";
-import { Rewind } from "@/components/Rewind";
 import { Offline } from "@/components/Offline";
 import { Palette } from "@/components/Palette";
 import { Present } from "@/components/Present";
@@ -196,7 +195,6 @@ export default function HomePage() {
       <Blackhole />
       <Psychic />
       <Blast />
-      <Rewind />
       <Glass />
       <Hack />
       <Universe />
