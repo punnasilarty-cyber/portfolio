@@ -82,7 +82,8 @@ async function answer(event) {
   const stop = new AbortController();
   const late = copy && setTimeout(() => stop.abort(), SLOW);
   try {
-    const response = await fetch(request, copy ? { signal: stop.signal } : undefined);
+    // asked again every time: the host lets browsers keep pages for ten minutes, which a refresh would otherwise show
+    const response = await fetch(request, { cache: "no-cache", signal: copy ? stop.signal : undefined });
     clearTimeout(late);
     if (response.status >= 500 && copy) return range ? piece(copy, range) : copy;
     if (response.status === 200) {
