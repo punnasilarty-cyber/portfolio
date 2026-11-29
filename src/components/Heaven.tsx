@@ -103,7 +103,7 @@ function Scene({ onDone }: { onDone: () => void }) {
         renewed = true;
         // behind the white: back to the top, in the next colour
         const theme = document.documentElement.dataset.theme;
-        setTheme(nextTheme(isTheme(theme) ? theme : "red"));
+        setTheme(nextTheme(isTheme(theme) ? theme : "mono"));
         window.scrollTo({ top: 0, behavior: "instant" });
         veil.classList.add("is-renewed");
       }

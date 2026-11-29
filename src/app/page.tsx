@@ -123,6 +123,10 @@ export default function HomePage() {
             <button type="button" onClick={() => openFeature("ai")} className="solx-btn-ghost px-4 py-2 text-sm">
               {english ? "What AI can do" : "AI ทำอะไรได้"}
             </button>
+            {/* shut for now: see OPEN in app/standard/page.tsx */}
+            <button type="button" disabled className="solx-btn-ghost cursor-not-allowed px-4 py-2 text-sm opacity-60">
+              {english ? "Portfolio mode (soon)" : "โหมด Portfolio (เร็วๆ นี้)"}
+            </button>
             <a href={`${base}/summary.html`} className="solx-btn-ghost px-4 py-2 text-sm">
               {english ? "One-page summary (PDF)" : "สรุปหน้าเดียว (PDF)"}
             </a>

@@ -1,0 +1,502 @@
+/* โหมด Portfolio: สีและพื้นหลังตามแนว xenonhub.pro
+   พื้น #08090a · แสงเทาเฉียงจากมุมซ้ายบน · เส้นขอบขาวจาง · คราม #6366f1 · ไม่มีการเคลื่อนไหว
+   ความเป็นทางการมาจากตารางที่ตรงกัน ที่ว่างกว้าง และเส้นบาง ตัวหนังสือใหญ่และสว่างให้อ่านชัด */
+
+html:has(.std) {
+  scroll-behavior: auto;
+  scroll-padding-top: 5rem;
+}
+body:has(.std) {
+  background: #08090a;
+  color: #fafafa;
+}
+html:has(.std)::before,
+html:has(.std)::after,
+body:has(.std)::before {
+  display: none;
+}
+.std-wait {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.std {
+  --line: rgba(255, 255, 255, 0.16);
+  --soft: #bdbdc4;
+  --indigo: #b8baff;
+  font-size: 1.0625rem;
+  position: relative;
+  min-height: 100dvh;
+  overflow: clip;
+  line-height: 1.8;
+}
+/* the background: a broad and a narrow beam of faint light, and a quiet indigo dawn at the top right */
+.std::before,
+.std::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1380px;
+  pointer-events: none;
+}
+.std::before {
+  width: 560px;
+  background: radial-gradient(68.54% 68.72% at 55.02% 31.46%, rgba(217, 217, 217, 0.09) 0, rgba(140, 140, 140, 0.025) 50%, rgba(115, 115, 115, 0) 80%);
+  transform: translateY(-350px) rotate(-45deg);
+}
+.std::after {
+  left: auto;
+  right: 0;
+  width: 100%;
+  height: 52rem;
+  background: radial-gradient(38rem 26rem at 88% 8%, rgba(99, 102, 241, 0.16), transparent 70%);
+}
+.std > * {
+  position: relative;
+  z-index: 1;
+}
+.std main,
+.std-bar > div,
+.std footer {
+  width: min(70rem, 100%);
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+.std > .std-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: rgba(8, 9, 10, 0.86);
+  backdrop-filter: blur(10px);
+}
+.std-bar > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding-block: 0.85rem;
+}
+.std-name {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.std-bar nav {
+  display: flex;
+  gap: 1.75rem;
+  overflow-x: auto;
+  color: var(--soft);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.std-bar nav a:hover {
+  color: #fff;
+}
+.std-back {
+  padding: 0.35rem 0.9rem;
+  border-radius: 6px;
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.std-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  align-items: center;
+  gap: 3rem;
+  padding: 6rem 0 4rem;
+}
+.std-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--indigo);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.std-kicker::before {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+}
+.std h1 {
+  margin: 1rem 0 0;
+  font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.std-english {
+  margin-bottom: 1rem;
+  color: var(--soft);
+  font-size: 1.35rem;
+}
+.std-lead {
+  max-width: 34rem;
+  color: #ececef;
+  font-size: 1.15rem;
+}
+.std-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.std-primary,
+.std-plain {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.std-primary {
+  background: #5558e8;
+  color: #fff;
+}
+.std-primary:hover {
+  background: #4f46e5;
+}
+.std-plain {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.std-plain:hover {
+  border-color: #fff;
+}
+
+/* the card of where the studying happens now */
+.std-id {
+  padding: 2rem 1.75rem 1.5rem;
+  border: 1px solid var(--line);
+  border-top: 2px solid #6366f1;
+  border-radius: 14px;
+  background: linear-gradient(rgba(40, 40, 40, 0.45), rgba(20, 20, 22, 0.35));
+  box-shadow: 0 40px 60px -40px #000;
+  text-align: center;
+}
+.std-id img {
+  width: 6rem;
+  height: 6rem;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+}
+.std-school-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.std-id dl {
+  margin-top: 1.25rem;
+  text-align: left;
+}
+.std-id dl div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.98rem;
+}
+.std-id dt {
+  color: var(--soft);
+}
+
+.std-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(50%, 12rem), 1fr));
+  border-block: 1px solid var(--line);
+}
+.std-figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+.std-figures dd {
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.std-figures dt {
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.std .std-part {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.std-part > header {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+}
+.std-part > header span {
+  color: var(--indigo);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.std h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.std-part > header p {
+  color: var(--soft);
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.std-text {
+  margin-bottom: 1rem;
+  color: #ececef;
+  font-size: 1.05rem;
+}
+.std blockquote {
+  margin-top: 2rem;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 2px solid #6366f1;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.std blockquote span {
+  display: block;
+  color: var(--soft);
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+}
+
+.std h3 {
+  margin: 0 0 1.25rem;
+  color: var(--soft);
+  font-weight: 700;
+}
+.std h4 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.std-works {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+.std-works > li {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #141518;
+}
+.std-works > li:hover,
+.std-works > li:target {
+  border-color: rgba(165, 168, 255, 0.55);
+}
+/* the first picture leads, across the whole column */
+.std-works > li.is-first {
+  grid-column: 1 / -1;
+}
+.std-works img,
+.std-file {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--line);
+  object-fit: cover;
+  object-position: top;
+}
+.std-works .is-first img {
+  aspect-ratio: 16 / 8;
+}
+.std-file {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, #1c1c20, #0e0f11);
+  color: var(--soft);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.std-works li > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+.std-works small {
+  color: var(--indigo);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.std-works p {
+  color: #e2e2e6;
+  font-size: 1rem;
+}
+.std-works .std-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+.std-links a {
+  padding: 0.2rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.std-links a:hover {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.std table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.std th,
+.std td {
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.std thead th {
+  padding-top: 0;
+  color: var(--soft);
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+}
+.std tbody th {
+  width: 35%;
+  font-weight: 800;
+}
+.std td {
+  color: #ececef;
+}
+.std td a {
+  color: var(--indigo);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* education on one line, the present year lit */
+.std-line li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-bottom: 2.25rem;
+}
+.std-line li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 3.5rem;
+  bottom: 0.5rem;
+  left: 1.5rem;
+  width: 1px;
+  background: var(--line);
+}
+.std-line img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+}
+.std-line .is-now img {
+  box-shadow: 0 0 0 3px #6366f1;
+}
+.std-line time {
+  color: var(--indigo);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.std-line p {
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+.std .std-contact {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin: 5rem 0;
+  padding: 4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: radial-gradient(30rem 18rem at 50% 0%, rgba(99, 102, 241, 0.2), transparent 70%), rgba(40, 40, 40, 0.25);
+  text-align: center;
+}
+.std-contact .std-primary {
+  overflow-wrap: anywhere;
+}
+.std-contact dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 3rem;
+  margin-top: 1rem;
+}
+.std-contact dt {
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+.std-contact dd {
+  font-weight: 700;
+}
+.std-contact dd a:hover {
+  color: var(--indigo);
+}
+
+.std footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 52rem) {
+  .std-cover {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 3.5rem 0;
+  }
+  .std .std-part {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 3.5rem 0;
+  }
+  .std-part > header {
+    position: static;
+  }
+  .std-bar nav {
+    order: 3;
+    width: 100%;
+    gap: 1.25rem;
+  }
+}
+
+/* the front page's glowing line under headings does not belong here */
+.std main section[id] h2::after {
+  display: none;
+}
+

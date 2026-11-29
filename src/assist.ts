@@ -11,7 +11,7 @@ export interface Stop {
 export const TOUR: Stop[] = [
   { find: "#top > section:first-child", seconds: 8, th: "ยินดีต้อนรับ นี่คือพอร์ตของปุณณศิลป์ นามวัฒน์ นักเรียนสายวิทย์–เทคโนโลยี", en: "Welcome. This is the portfolio of Punnasin Namwat, a science and technology student" },
   { find: ".about", seconds: 9, th: "เริ่มจากเรื่องของเขา สนใจคอมพิวเตอร์ เทคโนโลยี และคณิตศาสตร์", en: "First, about him: computers, technology and mathematics" },
-  { find: ".edu-stage-wrap", seconds: 10, th: "เส้นทางการเรียน จากสังขะวิทยาคมสู่สุรวิทยาคาร กดตราโรงเรียนเพื่อข้ามไปแต่ละช่วงได้", en: "The learning path, from Sangkha to Sura. Press a crest to jump to a stage" },
+  { find: ".edu-stage-wrap", seconds: 10, th: "การเรียน จากสังขะวิทยาคมสู่สุรวิทยาคาร กดปุ่มเส้นทางการเรียนรู้หรือโมเดลโรงเรียนเพื่อเปิดดู", en: "Schooling, from Sangkha to Sura. Press the learning path or the school models to open them" },
   { find: "#is2 h2", seconds: 8, th: "โครงงาน IS เรื่องปัญหาการเน่าเสียของสระน้ำในโรงเรียน", en: "The IS project: the pond at school going foul" },
   { find: "#is2 li", seconds: 10, th: "กดรูปเพื่อดูเต็มจอ หรือกดรายละเอียดเพื่ออ่านรายงาน", en: "Press a picture to see it full, or Details to read the report" },
   { find: ".menu-open", seconds: 8, th: "ปุ่มนี้รวมลูกเล่นทั้งหมด เช่น แว่น X-ray และสอน AI", en: "This button holds everything else, such as the X-ray lens and teaching an AI" },

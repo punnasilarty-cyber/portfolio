@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
-/* design tokens: charcoal surfaces with a single accent in four shades, from deep to pale; see theme.ts */
+/* design tokens: charcoal surfaces with a single accent in four shades, from deep to pale; see theme.ts.
+   The first look is black and white, with indigo kept for the main buttons (below) */
 :root {
-  --a1: #dc2626;
-  --a2: #f87171;
-  --a3: #fca5a5;
-  --a4: #fecaca;
+  --a1: #404040;
+  --a2: #e5e5e5;
+  --a3: #d4d4d4;
+  --a4: #fafafa;
   /* the resting code behind the headline */
-  --code-dim: #2b2325;
+  --code-dim: #26282b;
   --background: #08090a;
-  --surface: #111111;
-  --surface-2: #1b1c20;
+  --surface: #171717;
+  --surface-2: #262626;
   --border: rgba(255, 255, 255, 0.1);
   --foreground: #fafafa;
-  --muted: #a1a1aa;
+  --muted: #a1a1a1;
   --accent: var(--a1);
   --accent-soft: var(--a3);
 
@@ -29,6 +30,14 @@
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 24px 50px -28px rgba(0, 0, 0, 0.85);
   --shadow-btn: 0 10px 24px -14px color-mix(in srgb, var(--a1) 90%, transparent);
   --holo: linear-gradient(100deg, var(--a2) 0%, var(--a3) 50%, var(--a4) 100%);
+}
+
+:root[data-theme="red"] {
+  --a1: #dc2626;
+  --a2: #f87171;
+  --a3: #fca5a5;
+  --a4: #fecaca;
+  --code-dim: #2b2325;
 }
 
 :root[data-theme="school"] {
@@ -728,6 +737,45 @@ html:has(#calm:checked)::after {
 }
 .edu-live .edu-scene.is-on {
   opacity: 1;
+}
+/* a model builds itself when its turn comes: floors, roofs, then the small things and the flag */
+.edu-scene.is-on .sc-floor {
+  animation: sc-drop 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+.edu-scene.is-on .sc-roof {
+  animation: sc-drop 0.55s 0.35s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+.edu-scene.is-on :is(.sc-door, .sc-sign, .sc-flagpole) {
+  animation: sc-show 0.4s 0.65s both;
+}
+.edu-scene.is-on :is(.sc-pop, .sc-pop-box) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sc-grow 0.5s 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.edu-scene.is-on .sc-flag {
+  animation: sc-raise 0.9s 1s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+@keyframes sc-drop {
+  from {
+    opacity: 0;
+    translate: 0 -60px;
+  }
+}
+@keyframes sc-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sc-grow {
+  from {
+    scale: 0;
+  }
+}
+@keyframes sc-raise {
+  from {
+    translate: 0 70px;
+  }
 }
 .edu-list {
   display: grid;
@@ -4937,4 +4985,75 @@ body:has(.cv-wait) {
     width: auto;
     max-height: none;
   }
+}
+
+/* black and white keeps one colour, for what is to be pressed */
+:root:is(:not([data-theme]), [data-theme="mono"]) :is(.solx-btn-primary, .edu-tabs button[aria-pressed="true"], .editor-tabs button[aria-pressed="true"]) {
+  background: #5558e8;
+  color: #fff;
+}
+:root:is(:not([data-theme]), [data-theme="mono"]) {
+  --shadow-btn: 0 10px 24px -14px #6366f1;
+}
+/* the far glows are white in black and white, and the code behind the headline steps back so the name reads */
+html:is(:not([data-theme]), [data-theme="mono"])::after {
+  background:
+    radial-gradient(30rem 22rem at 72% 70%, rgba(217, 217, 217, 0.05), transparent 70%),
+    radial-gradient(34rem 24rem at 18% 40%, rgba(217, 217, 217, 0.04), transparent 70%);
+}
+:root:is(:not([data-theme]), [data-theme="mono"]) main > section:first-of-type canvas {
+  opacity: 0.6;
+}
+/* white words on this green need the darker shade */
+.edu-now,
+.edu-status.is-now {
+  background: #15803d;
+}
+/* the lines that mark where one is, in the same indigo */
+:root:is(:not([data-theme]), [data-theme="mono"]) main section[id] h2::after {
+  background: linear-gradient(90deg, transparent, #6366f1, transparent);
+  box-shadow: 0 0 16px #6366f1;
+}
+:root:is(:not([data-theme]), [data-theme="mono"]) header nav a {
+  background-image: linear-gradient(#6366f1, #6366f1);
+}
+:root:is(:not([data-theme]), [data-theme="mono"]) .nav-slide {
+  border-bottom-color: #6366f1;
+  background: rgba(99, 102, 241, 0.2);
+}
+:root:is(:not([data-theme]), [data-theme="mono"]) .fx-progress {
+  background: linear-gradient(90deg, #4f46e5, #6366f1, #a5a8ff);
+  box-shadow: 0 0 14px #6366f1;
+}
+
+/* schooling with its panel closed: the cards share the whole width, under two buttons that open it */
+.edu {
+  scroll-margin-top: 7rem;
+}
+.edu:not(.is-open) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.edu:not(.is-open) .edu-stage-wrap {
+  position: static;
+  justify-self: center;
+  width: min(34rem, 100%);
+}
+.edu:not(.is-open) .edu-tabs {
+  margin-bottom: 0;
+}
+.edu:not(.is-open) .edu-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.edu:not(.is-open) :is(.edu-stop, .edu-card) {
+  height: 100%;
+}
+.edu-tabs button span {
+  margin-left: 0.5rem;
+  opacity: 0.75;
+}
+.edu-tabs button:hover {
+  color: var(--foreground);
+}
+.edu-tabs button[aria-pressed="true"]:hover {
+  color: #fff;
 }

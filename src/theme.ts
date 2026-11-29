@@ -1,9 +1,10 @@
 // สีธีมของเว็บ ค่าสีของแต่ละธีมอยู่ใน globals.css
-export const THEMES = ["red", "school", "blue"] as const;
+export const THEMES = ["mono", "red", "school", "blue"] as const;
 /** "neon" is the prize of the hacker game: not in the round the colour button goes through */
 export type Theme = (typeof THEMES)[number] | "neon";
 
 export const THEME_NAMES: Record<Theme, { th: string; en: string }> = {
+  mono: { th: "ขาวดำ", en: "Black and white" },
   red: { th: "สีแดง", en: "Red" },
   school: { th: "สีโรงเรียนเขียว–เหลือง", en: "School green and yellow" },
   blue: { th: "สีฟ้า", en: "Blue" },

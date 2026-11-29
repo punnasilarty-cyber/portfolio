@@ -106,7 +106,7 @@ export const PARTS: Part[] = [
     th: ["โมเดลโรงเรียน", "ภาพสามมิติแบบไอโซเมตริก เขียนเป็น SVG ด้วยโค้ดทั้งหมด"],
     en: ["School model", "An isometric drawing, all SVG written in code"],
     file: "SchoolScene.tsx",
-    tech: ["SVG", "isometric", "GSAP"],
+    tech: ["SVG", "isometric", "CSS"],
     steps: {
       th: ["คำนวณจุดสามมิติลงเป็นพิกัดสองมิติแบบไอโซเมตริก", "อาคารแต่ละชั้นเป็นรูปหลายเหลี่ยมใน SVG", "ก่อตัวทีละชั้นเมื่อเลื่อนถึง"],
       en: ["3D points are projected to 2D, isometrically", "Each floor is a set of SVG polygons", "It builds floor by floor as you arrive"],

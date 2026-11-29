@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { LearningRoute } from "@/components/LearningRoute";
 import { SchoolScene } from "@/components/SchoolScene";
 import { useLang } from "@/i18n";
@@ -19,7 +20,9 @@ export function Education() {
   const schools = education.filter((stop, i) => education.findIndex((other) => other.school === stop.school) === i);
 
   const { english, t } = useLang();
-  const [view, setView] = useState<(typeof VIEWS)[number]["id"]>("route");
+  // closed to begin with, so the whole schooling is seen at once
+  const [view, setView] = useState<(typeof VIEWS)[number]["id"] | null>(null);
+  const box = useRef<HTMLDivElement>(null);
   // the card the journey is at stands out from the others
   const [reading, setReading] = useState(0);
   // the animations are rebuilt for the view now showing, which also measures its new height
@@ -27,13 +30,73 @@ export function Education() {
     window.dispatchEvent(new Event("view-change"));
   }, [view, education]);
 
+  // the school models: each builds itself when its turn comes (globals.css). On wide screens one stays in view and
+  // changes with the card being read; on narrow ones they are stacked and build as they scroll into sight
+  useEffect(() => {
+    if (view !== "model" || document.querySelector<HTMLInputElement>("#calm")?.checked) return;
+    const edu = box.current!;
+    const stage = edu.querySelector<HTMLElement>(".edu-stage")!;
+    const scenes = Array.from(stage.querySelectorAll<HTMLElement>(".edu-scene"));
+    if (!matchMedia("(min-width: 900px)").matches) {
+      const seen = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-on")), { threshold: 0.2 });
+      scenes.forEach((scene) => seen.observe(scene));
+      return () => {
+        seen.disconnect();
+        scenes.forEach((scene) => scene.classList.remove("is-on"));
+      };
+    }
+    stage.classList.add("edu-live");
+    const cards = Array.from(edu.querySelectorAll<HTMLElement>(".edu-stop"));
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      // the last card whose top has passed the reading line, or the first
+      const card = cards.findLast((each) => each.getBoundingClientRect().top < window.innerHeight * 0.6) ?? cards[0];
+      scenes.forEach((scene) => scene.classList.toggle("is-on", scene.dataset.school === card?.dataset.school));
+    };
+    const moved = () => {
+      frame ||= requestAnimationFrame(read);
+    };
+    // after the cards have slid to their places
+    const first = setTimeout(read, 620);
+    window.addEventListener("scroll", moved, { passive: true });
+    return () => {
+      clearTimeout(first);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", moved);
+      stage.classList.remove("edu-live");
+      scenes.forEach((scene) => scene.classList.remove("is-on"));
+    };
+  }, [view, education]);
+
+  /** opens a panel, swaps it, or closes it; the cards slide from where they were to where they belong */
+  function toggle(id: (typeof VIEWS)[number]["id"]) {
+    const edu = box.current!;
+    const cards = Array.from(edu.querySelectorAll<HTMLElement>(".edu-stop"));
+    const before = cards.map((card) => card.getBoundingClientRect());
+    const opening = view !== id;
+    flushSync(() => setView(opening ? id : null));
+    // pressed from further down, the new layout starts again under the menu bar instead of half off the screen
+    if (edu.getBoundingClientRect().top < 96) edu.scrollIntoView({ block: "start", behavior: "instant" });
+    if (document.querySelector<HTMLInputElement>("#calm")?.checked) return;
+    const timing = { duration: 600, easing: "cubic-bezier(0.3, 0.9, 0.25, 1)" };
+    const slides = cards.map((card, i) => {
+      const now = card.getBoundingClientRect();
+      return card.animate([{ translate: `${before[i].x - now.x}px ${before[i].y - now.y}px` }, { translate: "0px 0px" }], timing);
+    });
+    if (opening) edu.querySelector(id === "route" ? ".edu-route-view" : ".edu-stage")?.animate([{ opacity: 0, translate: "-3rem 0" }, { opacity: 1, translate: "0 0" }], timing);
+    // the learning route picked its year while the cards were still on their way; have it look again
+    void Promise.allSettled(slides.map((slide) => slide.finished)).then(() => window.dispatchEvent(new Event("scroll")));
+  }
+
   return (
-    <div className={view === "route" ? "edu edu--route" : "edu"}>
+    <div ref={box} className={["edu", view && "is-open", view === "route" && "edu--route"].filter(Boolean).join(" ")}>
       <figure className="edu-stage-wrap">
         <div role="group" aria-label={t("เลือกมุมมอง")} className="edu-tabs">
           {VIEWS.map(({ id, label }) => (
-            <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>
+            <button key={id} type="button" aria-pressed={view === id} aria-expanded={view === id} onClick={() => toggle(id)}>
               {t(label)}
+              <span aria-hidden="true">{view === id ? "✕" : "＋"}</span>
             </button>
           ))}
         </div>
@@ -52,7 +115,7 @@ export function Education() {
         </div>
         {/* unmounted while away, so it follows the scroll afresh on every visit */}
         {view === "route" && <LearningRoute onStage={setReading} />}
-        <figcaption className="mt-2 text-center text-[11px] text-[var(--muted)]">{t(VIEWS.find(({ id }) => id === view)!.note)}</figcaption>
+        {view && <figcaption className="mt-2 text-center text-[11px] text-[var(--muted)]">{t(VIEWS.find(({ id }) => id === view)!.note)}</figcaption>}
       </figure>
 
       <div className="edu-list">

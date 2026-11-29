@@ -10,7 +10,7 @@ const subscribe = (changed: () => void) => {
 };
 const current = (): Theme => {
   const chosen = document.documentElement.dataset.theme;
-  return isTheme(chosen) ? chosen : "red";
+  return isTheme(chosen) ? chosen : "mono";
 };
 
 /** the new colour spreads in a circle from the button, where the browser can and animation is not stopped */
@@ -35,7 +35,7 @@ function spread(theme: Theme, from: Element) {
 /** each press takes the next accent colour, and the choice is remembered */
 export function ThemeToggle() {
   const { english } = useLang();
-  const theme = useSyncExternalStore(subscribe, current, (): Theme => "red");
+  const theme = useSyncExternalStore(subscribe, current, (): Theme => "mono");
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
