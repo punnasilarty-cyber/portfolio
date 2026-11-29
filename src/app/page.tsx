@@ -124,6 +124,9 @@ export default function HomePage() {
             <button type="button" onClick={() => openFeature("ai")} className="solx-btn-ghost px-4 py-2 text-sm">
               {english ? "What AI can do" : "AI ทำอะไรได้"}
             </button>
+            <a href={`${base}/summary.html`} className="solx-btn-ghost px-4 py-2 text-sm">
+              {english ? "One-page summary (PDF)" : "สรุปหน้าเดียว (PDF)"}
+            </a>
           </div>
           <AboutText paragraphs={about.map((paragraph) => t(paragraph))} />
         </section>

@@ -4779,3 +4779,141 @@ body:has(.helper, .xray) .easy-off {
   gap: 0.4rem;
   max-width: 100%;
 }
+
+/* the one-page summary: ink on white paper, on screen as it prints */
+body:has(.cv),
+body:has(.cv-wait) {
+  background: #d9dde3;
+  color: #14181f;
+}
+.cv-wait {
+  padding: 2rem;
+  text-align: center;
+}
+.cv {
+  padding: 1rem 0.5rem 2rem;
+}
+.cv-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(210mm, 100%);
+  margin: 0 auto 0.75rem;
+  font-size: 0.9rem;
+}
+.cv-tools a,
+.cv-tools button {
+  padding: 0.45rem 1rem;
+  border: 1px solid #14181f;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cv-tools button {
+  background: #14181f;
+  color: #fff;
+}
+.cv-sheet {
+  width: min(210mm, 100%);
+  margin: 0 auto;
+  padding: 12mm;
+  background: #fff;
+  font-size: 9.5pt;
+  line-height: 1.55;
+}
+.cv-sheet header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 3mm;
+  border-bottom: 3px solid #166534;
+}
+.cv-sheet h1 {
+  font-size: 22pt;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.cv-sheet figure {
+  flex: none;
+  font-size: 7.5pt;
+  text-align: center;
+}
+.cv-sheet figure img {
+  width: 26mm;
+  height: 26mm;
+  background: #fff;
+}
+.cv-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 1.5mm;
+}
+.cv-sheet section {
+  margin-top: 3.5mm;
+  break-inside: avoid;
+}
+.cv-sheet h2 {
+  margin-bottom: 1mm;
+  color: #166534;
+  font-size: 11.5pt;
+  font-weight: 800;
+}
+.cv-rows li {
+  display: grid;
+  grid-template-columns: 36mm minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1mm;
+}
+.cv-rows span,
+.cv-works span {
+  display: block;
+  color: #3d4550;
+}
+.cv-skills,
+.cv-works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5mm 6mm;
+}
+.cv-sheet footer {
+  margin-top: 4mm;
+  color: #555d69;
+  font-size: 8pt;
+  text-align: center;
+}
+@media (max-width: 40rem) {
+  .cv-sheet {
+    padding: 1rem;
+  }
+  .cv-rows li,
+  .cv-skills,
+  .cv-works {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@page {
+  margin: 0;
+}
+@media print {
+  body:has(.cv) {
+    background: #fff;
+  }
+  .cv {
+    padding: 0;
+  }
+  .cv-tools {
+    display: none;
+  }
+  /* a phone prints the same two columns as a computer */
+  .cv-sheet {
+    width: auto;
+    padding: 12mm;
+  }
+  .cv-rows li {
+    grid-template-columns: 36mm minmax(0, 1fr);
+  }
+  .cv-skills,
+  .cv-works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
