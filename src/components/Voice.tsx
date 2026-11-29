@@ -79,8 +79,19 @@ function Listener({ onDone }: { onDone: () => void }) {
       );
     };
     // browsers stop listening after a pause: carry on while the button is still pressed
-    ear.onend = () => current && ear.start();
-    ear.start();
+    const begin = () => {
+      try {
+        ear.start();
+      } catch {
+        // already running, or refused for now: the button shows the way to try again
+        current = false;
+        setListening(false);
+      }
+    };
+    ear.onend = () => {
+      if (current) begin();
+    };
+    begin();
     return () => {
       current = false;
       ear.abort();

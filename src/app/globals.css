@@ -4730,3 +4730,8 @@ html[data-easy] :focus-visible {
 body:has(.helper) :is(.robot, .to-top) {
   display: none;
 }
+
+/* the way out of easy reading steps aside for the helper bar and the lens */
+body:has(.helper, .xray) .easy-off {
+  display: none;
+}

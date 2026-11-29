@@ -12,12 +12,14 @@ const highlights = () => (typeof CSS !== "undefined" ? (CSS as unknown as { high
 
 /** the page read aloud by the device's own voice, the block lit and, where the voice says, the word */
 export function ReadAloud() {
+  const { english } = useLang();
   const [on, setOn] = useState(false);
   useEffect(() => {
     const stops = [onFeature("read", () => setOn(true)), onFeature("tour", () => setOn(false)), onFeature("voice", () => setOn(false))];
     return () => stops.forEach((stop) => stop());
   }, []);
-  return on ? <Reader onDone={() => setOn(false)} /> : null;
+  // a changed language rewrites the page, so the reading starts again on the new words
+  return on ? <Reader key={String(english)} onDone={() => setOn(false)} /> : null;
 }
 
 /** the blocks on the page now, each with the text nodes to be spoken */
@@ -50,6 +52,8 @@ function Reader({ onDone }: { onDone: () => void }) {
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[] | null>(null);
+  // set when a block was asked for and no sound began
+  const [silent, setSilent] = useState(false);
   const able = typeof speechSynthesis !== "undefined";
   const lang = english ? "en" : "th";
   const voice = voices?.find((each) => each.lang.toLowerCase().startsWith(lang));
@@ -97,7 +101,18 @@ function Reader({ onDone }: { onDone: () => void }) {
       range.setEnd(node, Math.min(node.length, offset + length));
       marks.set("reading", new Highlight(range));
     };
+    // some phones speak only straight after a press: if nothing starts, ask for one
+    const waiting = setTimeout(() => {
+      if (!current || speechSynthesis.speaking) return;
+      setSilent(true);
+      setPlaying(false);
+    }, 4000);
+    speech.onstart = () => {
+      clearTimeout(waiting);
+      setSilent(false);
+    };
     speech.onend = () => {
+      clearTimeout(waiting);
       if (!current) return;
       if (at + 1 < blocks.length) setAt(at + 1);
       else setPlaying(false);
@@ -106,6 +121,7 @@ function Reader({ onDone }: { onDone: () => void }) {
     speechSynthesis.speak(speech);
     return () => {
       current = false;
+      clearTimeout(waiting);
       speechSynthesis.cancel();
       highlights()?.delete("reading");
     };
@@ -115,6 +131,8 @@ function Reader({ onDone }: { onDone: () => void }) {
     ? say("เบราว์เซอร์นี้อ่านออกเสียงไม่ได้", "This browser cannot read aloud")
     : voices?.length && !voice
       ? say("เครื่องนี้ไม่มีเสียงภาษาไทย อาจเงียบหรืออ่านเพี้ยน ลองเพิ่มเสียงภาษาไทยในการตั้งค่าเครื่อง หรือเปลี่ยนเว็บเป็นภาษาอังกฤษ", "This device has no English voice; it may stay silent or sound wrong")
+      : silent
+        ? say("ยังไม่มีเสียง กด “อ่านต่อ” เพื่อเริ่ม และตรวจระดับเสียงของเครื่อง", "No sound yet. Press “Go on”, and check the volume")
       : playing
         ? say("กำลังอ่านหน้าเว็บ", "Reading the page")
         : say("หยุดอยู่ กดอ่านต่อ", "Stopped. Press to go on");
@@ -129,7 +147,16 @@ function Reader({ onDone }: { onDone: () => void }) {
         <button type="button" disabled={!able || at === 0} onClick={() => setAt(at - 1)}>
           ← {say("ก่อนหน้า", "Back")}
         </button>
-        <button type="button" disabled={!able} onClick={() => setPlaying(!playing)}>
+        <button
+          type="button"
+          disabled={!able}
+          onClick={() => {
+            // spoken inside the press, which unlocks sound where a press is required
+            if (!playing) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+            setSilent(false);
+            setPlaying(!playing);
+          }}
+        >
           {playing ? say("หยุด", "Stop") : say("อ่านต่อ", "Go on")}
         </button>
         <button type="button" disabled={!able || at >= blocks.length - 1} onClick={() => setAt(at + 1)}>

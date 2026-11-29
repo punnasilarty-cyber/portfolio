@@ -22,16 +22,18 @@ function Guide({ onDone }: { onDone: () => void }) {
   const say = (th: string, en: string) => (english ? en : th);
   const [at, setAt] = useState(0);
   const [paused, setPaused] = useState(false);
-  // how much of this stop is left when paused
-  const left = useRef(TOUR[0].seconds * 1000);
+  // the stop being timed and how much of it is left, kept across a pause
+  const left = useRef({ at: -1, ms: 0 });
   const stop = TOUR[at];
 
   const go = (to: number) => {
     if (to >= TOUR.length) return onDone();
-    const next = Math.max(0, to);
-    left.current = TOUR[next].seconds * 1000;
-    setAt(next);
+    setAt(Math.max(0, to));
   };
+  const next = useRef(() => {});
+  useEffect(() => {
+    next.current = () => go(at + 1);
+  });
 
   useEffect(() => {
     const place = document.querySelector<HTMLElement>(TOUR[at].find);
@@ -45,15 +47,15 @@ function Guide({ onDone }: { onDone: () => void }) {
   }, [at]);
 
   useEffect(() => {
+    if (left.current.at !== at) left.current = { at, ms: TOUR[at].seconds * 1000 };
     if (paused) return;
     const began = performance.now();
-    const wait = left.current;
-    const timer = setTimeout(() => go(at + 1), wait);
+    const timer = setTimeout(() => next.current(), left.current.ms);
     return () => {
       clearTimeout(timer);
-      left.current = Math.max(500, wait - (performance.now() - began));
+      if (left.current.at === at) left.current.ms = Math.max(500, left.current.ms - (performance.now() - began));
     };
-  });
+  }, [at, paused]);
 
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
@@ -72,7 +74,7 @@ function Guide({ onDone }: { onDone: () => void }) {
         <RobotArt up={false} />
       </div>
       <p role="status">{stop[english ? "en" : "th"]}</p>
-      <span key={`${at} ${paused}`} className={paused ? "helper-bar is-paused" : "helper-bar"} style={{ animationDuration: `${stop.seconds}s` }} aria-hidden="true" />
+      <span key={at} className={paused ? "helper-bar is-paused" : "helper-bar"} style={{ animationDuration: `${stop.seconds}s` }} aria-hidden="true" />
       <div>
         <small>
           {at + 1} / {TOUR.length}
