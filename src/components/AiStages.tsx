@@ -1,143 +1,14 @@
 // ภาพของแต่ละฉากใน “AI ทำอะไรได้” วาดจากเวลา t (วินาทีในฉาก) อย่างเดียว จึงหยุดและย้อนได้
-import { EXAMPLES, GROUND, rightShare, scatter, shortestPath, trend, typed, type AiScene } from "@/aishow";
-import { Control, Fake, Flood, Turn, Watch } from "@/components/AiRisks";
+import { EXAMPLES, GROUND, rightShare, shortestPath, trend, type AiScene } from "@/aishow";
+import { AiPicture } from "@/components/AiPicture";
+import { WOW } from "@/ai-facts";
+import { Turn } from "@/components/AiRisks";
 import { profile } from "@/content";
 
 type Props = { t: number; english: boolean };
 
 /** a part that arrives at its own moment */
 const show = (when: boolean) => (when ? "ai-part is-in" : "ai-part");
-
-const FOUND = [
-  { th: "ต้นไม้", en: "tree", sure: 98, box: [22, 28, 92, 152], at: 1.6 },
-  { th: "เป็ด", en: "duck", sure: 95, box: [128, 140, 58, 40], at: 2.8 },
-  { th: "ปลา", en: "fish", sure: 91, box: [212, 176, 62, 28], at: 4 },
-  { th: "ขวดพลาสติก", en: "plastic bottle", sure: 87, box: [292, 142, 52, 30], at: 5.2 },
-];
-
-function See({ t, english }: Props) {
-  return (
-    <svg viewBox="0 0 380 230" role="img" aria-label={english ? "A pond picture with the things in it marked" : "ภาพสระน้ำที่ถูกตีกรอบสิ่งของในภาพ"}>
-      <rect width="380" height="230" rx="10" fill="#0f2233" />
-      <circle cx="318" cy="46" r="20" fill="#fde68a" />
-      <path d="M0 128q96-26 190-4t190-8v114H0z" fill="#14532d" />
-      <ellipse cx="205" cy="176" rx="150" ry="42" fill="#1d6a8f" />
-      <path d="M62 178V96" stroke="#78450f" strokeWidth="12" />
-      <circle cx="66" cy="72" r="36" fill="#22a35a" />
-      <circle cx="44" cy="90" r="22" fill="#1c8a4c" />
-      <ellipse cx="154" cy="164" rx="24" ry="13" fill="#f4f4f5" />
-      <circle cx="174" cy="150" r="9" fill="#f4f4f5" />
-      <path d="M181 149l12 3-12 4z" fill="#f59e0b" />
-      <path d="M220 190q18-18 38 0-20 18-38 0zm38 0 13-9v18z" fill="#fb923c" />
-      <g transform="rotate(-14 318 157)">
-        <rect x="298" y="150" width="36" height="14" rx="5" fill="#bae6fd" opacity="0.9" />
-        <rect x="334" y="153" width="7" height="8" fill="#38bdf8" />
-      </g>
-      {/* the look passes over once */}
-      {t < 6.2 && <rect x={((t / 6.2) * 400 - 20).toFixed(1)} width="3" height="230" fill="var(--a2)" opacity="0.85" />}
-      {FOUND.map((thing) => {
-        const [x, y, w, h] = thing.box;
-        return (
-          <g key={thing.en} className={show(t >= thing.at)}>
-            <rect x={x} y={y} width={w} height={h} fill="none" stroke="var(--a2)" strokeWidth="2" rx="3" />
-            <text x={Math.min(x, 280)} y={y - 5} fill="#fff" fontSize="11" fontWeight="700" paintOrder="stroke" stroke="#000" strokeWidth="3">
-              {english ? thing.en : thing.th} {thing.sure}%
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-const PIECES = ["ช่วยกัน", "ดูแล", "สระน้ำ", "ของ", "เรา"];
-const NUMBERS = [512, 87, 1904, 23, 361];
-
-function Language({ t }: Props) {
-  return (
-    <div className="ai-words" lang="th">
-      <p className="ai-line">{typed(PIECES.join(""), t, 12)}</p>
-      <ul>
-        {PIECES.map((piece, i) => (
-          <li key={piece} className={show(t >= 1.8 + i * 0.35)}>
-            {piece}
-            <small>{NUMBERS[i]}</small>
-          </li>
-        ))}
-      </ul>
-      <p className={show(t >= 3.8)} aria-hidden="true">↓</p>
-      <p className="ai-line ai-answer" lang="en">{typed("Let's take care of our pond", t - 4.2, 16)}</p>
-    </div>
-  );
-}
-
-const CODE = "def average(scores):\n    return sum(scores) / len(scores)\n\nprint(average([4, 5, 3]))";
-
-function Code({ t, english }: Props) {
-  return (
-    <div className="ai-code">
-      <p className="ai-ask">{typed(english ? "Find the average of these scores" : "หาค่าเฉลี่ยของคะแนนชุดนี้ให้หน่อย", t, 24)}</p>
-      <pre lang="en">{typed(CODE, t - 1.6, 20)}</pre>
-      <p className={`${show(t >= 6.6)} ai-run`} lang="en">▶ 4.0</p>
-    </div>
-  );
-}
-
-function Draw({ t, english }: Props) {
-  // 0 while it is all noise, 1 when the picture is clear
-  const clear = Math.min(1, Math.max(0, (t - 1.6) / 5));
-  const turn = Math.floor(t * 12);
-  return (
-    <div className="ai-draw">
-      <p className="ai-ask">{typed(english ? "A lotus on a pond at dawn" : "ดอกบัวกลางสระยามเช้า", t, 20)}</p>
-      <svg viewBox="0 0 240 150" role="img" aria-label={english ? "A lotus appearing out of noise" : "ภาพดอกบัวค่อยๆ ปรากฏจากจุดรบกวน"}>
-        <g style={{ filter: `blur(${((1 - clear) * 10).toFixed(1)}px)`, opacity: clear }}>
-          <rect width="240" height="150" fill="#fbbf8a" />
-          <circle cx="182" cy="52" r="24" fill="#fff3b0" />
-          <rect y="84" width="240" height="66" fill="#2c7a8c" />
-          <ellipse cx="62" cy="120" rx="34" ry="10" fill="#2f9e5b" />
-          <ellipse cx="190" cy="132" rx="30" ry="9" fill="#23824a" />
-          <ellipse cx="120" cy="112" rx="46" ry="13" fill="#36b268" />
-          <g fill="#f472b6">
-            {[-62, -32, 32, 62, 0].map((angle) => (
-              <path key={angle} transform={`rotate(${angle} 120 108)`} d="M120 108q-18-26 0-52 18 26 0 52z" fill={angle ? "#f472b6" : "#fbcfe8"} />
-            ))}
-          </g>
-        </g>
-        {clear < 1 &&
-          Array.from({ length: 150 }, (_, i) => (
-            <rect key={i} x={(i % 15) * 16} y={Math.floor(i / 15) * 15} width="16" height="15" fill={`hsl(${Math.floor(scatter(i + turn * 151) * 360)} 55% ${Math.floor(20 + scatter(i * 7 + turn) * 60)}%)`} opacity={(1 - clear).toFixed(2)} />
-          ))}
-      </svg>
-      <p className="ai-meter">{Math.round(clear * 100)}%</p>
-    </div>
-  );
-}
-
-const HEARD = { th: ["สวัสดี", "ครับ", "วันนี้", "เราจะ", "นำเสนอ", "โครงงาน"], en: ["Hello,", "today", "we", "will", "present", "our project"] };
-
-function Hear({ t, english }: Props) {
-  const words = HEARD[english ? "en" : "th"];
-  const loud = t < 5.2 ? 1 : 0.08;
-  return (
-    <div className="ai-hear">
-      <svg viewBox="0 0 320 100" aria-hidden="true">
-        {Array.from({ length: 40 }, (_, i) => {
-          const h = 4 + loud * 80 * Math.abs(Math.sin(i * 0.6 + t * 7) * Math.sin(i * 0.21 - t * 2.3));
-          return <rect key={i} x={i * 8 + 1} y={(50 - h / 2).toFixed(1)} width="5" height={h.toFixed(1)} rx="2.5" fill="var(--a2)" />;
-        })}
-      </svg>
-      <p className="ai-line">
-        {words.map((word, i) => (
-          <span key={word} className={show(t >= 0.8 + i * 0.7)}>
-            {word}
-            {english ? " " : ""}
-          </span>
-        ))}
-      </p>
-    </div>
-  );
-}
 
 function Reason({ t, english }: Props) {
   const say = (th: string, en: string) => (english ? en : th);
@@ -257,16 +128,19 @@ function Plan({ t, english }: Props) {
   );
 }
 
-function Hello({ t, english }: Props) {
-  const abilities = english ? ["learn", "see", "hear", "read", "code", "draw", "reason", "forecast", "plan"] : ["เรียนรู้", "มองเห็น", "ฟังเสียง", "เข้าใจภาษา", "เขียนโค้ด", "สร้างภาพ", "คิดเป็นขั้น", "ทำนาย", "วางแผน"];
+function Wow({ english }: Props) {
   return (
-    <ul className="ai-abilities">
-      {abilities.map((ability, i) => (
-        <li key={ability} className={show(t >= 0.5 + i * 0.4)}>
-          {ability}
+    <ol className="ai-wow">
+      {WOW.map((each) => (
+        <li key={each.url}>
+          <b>{each.figure[english ? "en" : "th"]}</b>
+          <p>{each[english ? "en" : "th"]}</p>
+          <a href={each.url} target="_blank" rel="noopener noreferrer">
+            {english ? "Source" : "ที่มา"}: {each.source} ↗
+          </a>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 
@@ -289,4 +163,11 @@ function End({ t, english }: Props) {
   );
 }
 
-export const AI_STAGES: Record<AiScene["id"], (props: Props) => React.JSX.Element> = { turn: Turn, fake: Fake, watch: Watch, flood: Flood, control: Control, hello: Hello, learn: Learn, predict: Predict, plan: Plan, see: See, language: Language, code: Code, draw: Draw, hear: Hear, reason: Reason, end: End };
+const picture = (name: Parameters<typeof AiPicture>[0]["name"]) => {
+  const Shown = (props: Props) => <AiPicture name={name} {...props} />;
+  return Shown;
+};
+const Hello = ({ english }: Props) => <AiPicture name="story" t={0} english={english} />;
+const [See, Hear, Language, Code, Draw, Fake, Watch, Flood, Control] = (["see", "hear", "language", "code", "draw", "fake", "watch", "flood", "control"] as const).map(picture);
+
+export const AI_STAGES: Record<AiScene["id"], (props: Props) => React.JSX.Element> = { turn: Turn, fake: Fake, watch: Watch, flood: Flood, control: Control, hello: Hello, wow: Wow, learn: Learn, predict: Predict, plan: Plan, see: See, language: Language, code: Code, draw: Draw, hear: Hear, reason: Reason, end: End };

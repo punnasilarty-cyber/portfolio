@@ -2,7 +2,7 @@
 
 export type Words = { th: string; en: string };
 export type AiScene = {
-  id: "hello" | "learn" | "see" | "hear" | "language" | "code" | "draw" | "reason" | "predict" | "plan" | "turn" | "fake" | "watch" | "flood" | "control" | "end";
+  id: "hello" | "wow" | "learn" | "see" | "hear" | "language" | "code" | "draw" | "reason" | "predict" | "plan" | "turn" | "fake" | "watch" | "flood" | "control" | "end";
   seconds: number;
   title: Words;
   caption: Words;
@@ -15,6 +15,7 @@ export type AiScene = {
 
 export const AI_SCENES: AiScene[] = [
   { id: "hello", seconds: 7, title: { th: "AI ทำอะไรได้บ้าง", en: "What can AI do?" }, caption: { th: "ปัญญาประดิษฐ์คือโปรแกรมที่ทำงานซึ่งปกติต้องใช้การรับรู้หรือการคิด ผมจะแสดงให้ดูทีละอย่าง", en: "Artificial intelligence is software doing work that usually needs perception or thought. Let me show you one at a time" } },
+  { id: "wow", seconds: 6, title: { th: "เรื่องเหลือเชื่อที่ AI ทำได้แล้ว", en: "Astonishing things AI has already done" }, caption: { th: "ทั้งแปดเรื่องเกิดขึ้นจริง กดที่มาเพื่อตรวจได้", en: "All eight really happened. Open a source to check" } },
   {
     id: "learn",
     seconds: 18,

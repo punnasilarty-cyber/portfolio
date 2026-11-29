@@ -2679,8 +2679,12 @@ body.is-presenting .about {
   cursor: pointer;
 }
 
-/* what AI can do: a full-screen stage with the robot beside it */
+/* what AI can do: one readable column on the whole screen. Dim and still: nothing flies or breathes.
+   Deep night, soft white ink (not pure white, which glares), muted gold for what really happened, and nothing glows */
 .ai[open] {
+  --a1: #1e40af;
+  --a2: #6fb8d6;
+  color-scheme: dark;
   width: 100vw;
   max-width: none;
   height: 100dvh;
@@ -2688,22 +2692,36 @@ body.is-presenting .about {
   margin: 0;
   padding: 0;
   border: 0;
-  background: radial-gradient(60rem 40rem at 50% 40%, color-mix(in srgb, var(--a1) 22%, transparent), transparent 70%), #08090c;
-  color: var(--foreground);
+  background: #000;
+  color: #dbe3f0;
+}
+/* the dark side is told apart by its colour alone */
+.ai.is-dark[open] {
+  --a1: #7f1d1d;
+  --a2: #e08a8a;
+  background: #030001;
+}
+.ai-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .ai-room {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
+  gap: 1.1rem;
+  width: min(46rem, 100%);
   min-height: 100%;
+  margin: 0 auto;
   padding: 0.75rem 1rem;
-  text-align: center;
+  line-height: 1.7;
 }
 .ai-bar {
   display: flex;
   gap: 0.35rem;
-  width: min(52rem, 100%);
 }
 .ai-bar li {
   flex: 1;
@@ -2724,7 +2742,10 @@ body.is-presenting .about {
 .ai-bar button::before {
   content: "";
   margin-bottom: -4px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.16);
+}
+.ai-bar li.is-dark button::before {
+  background: rgba(255, 128, 128, 0.35);
 }
 .ai-bar i {
   position: relative;
@@ -2732,126 +2753,82 @@ body.is-presenting .about {
   transform-origin: left;
 }
 .ai h2 {
-  margin-top: auto;
-  font-size: clamp(1.4rem, 5vw, 2.4rem);
-  font-weight: 800;
+  color: #e8edf6;
+  font-size: clamp(2rem, 6.5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 0 8px #000;
 }
-.ai-floor {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 1rem;
-  width: min(52rem, 100%);
-}
-.ai-robot {
-  flex: none;
-  width: clamp(4rem, 16vw, 9rem);
-}
-.ai-robot svg {
+/* a short rule of light under each title */
+.ai h2::after {
+  content: "";
   display: block;
-  width: 100%;
-  animation: robot-float 1.4s ease-in-out infinite alternate;
+  width: 9rem;
+  height: 1px;
+  margin: 0.4rem auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--a2) 55%, transparent), transparent);
+}
+.ai-lead,
+.ai-now,
+.ai-beats dl,
+.ai-photo figcaption,
+.ai small {
+  /* words that lie straight on the sky keep a dark edge against the stars */
+  text-shadow:
+    0 0 6px #000,
+    0 0 14px #000;
+}
+.ai-lead {
+  margin-top: -0.6rem;
+  color: #c3d0e8;
+  text-align: center;
+  font-size: 1.1rem;
 }
 .ai-stage {
   display: grid;
-  flex: 1;
   place-items: center;
   min-width: 0;
-  min-height: min(17rem, 38dvh);
-  padding: 1rem;
-  border: 1px solid color-mix(in srgb, var(--a2) 55%, transparent);
-  border-radius: 16px;
-  background: rgba(16, 17, 20, 0.9);
 }
 .ai-stage > * {
-  width: min(100%, 34rem);
+  width: 100%;
 }
 .ai-stage svg {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 32dvh;
+  max-height: 50dvh;
   border-radius: 10px;
 }
+.ai-stage > .ai-picture {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #222c44;
+  border-radius: 12px;
+}
+/* parts of a drawn picture that arrive at their step */
 .ai-part {
   opacity: 0;
-  translate: 0 0.5rem;
-  transition: opacity 0.35s, translate 0.35s;
 }
 .ai-part.is-in {
   opacity: 1;
-  translate: 0 0;
 }
-.ai-line {
-  min-height: 2em;
-  font-size: clamp(1.2rem, 4.5vw, 1.9rem);
-  font-weight: 700;
-}
-.ai-answer {
-  color: var(--a2);
-}
-.ai-words ul,
-.ai-abilities {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 0.75rem auto;
-}
-.ai-words li,
-.ai-abilities li {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--a2);
-  border-radius: 999px;
-}
-.ai-words small {
-  display: block;
-  color: var(--muted);
-  font-size: 0.65rem;
-}
-.ai-code {
-  text-align: left;
-}
-.ai-ask {
-  min-height: 2.4rem;
-  margin: 0 auto 0.6rem;
-  padding: 0.5rem 0.8rem;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--a1) 30%, transparent);
-  font-size: 0.9rem;
-}
-.ai-code pre {
-  min-height: 7.5rem;
-  overflow: auto;
-  padding: 0.75rem;
-  border-radius: 10px;
-  background: #050607;
-  color: #a7f3d0;
-  font-family: ui-monospace, Consolas, monospace;
-  font-size: clamp(0.68rem, 2.6vw, 0.95rem);
-}
-.ai-run {
-  margin-top: 0.6rem;
-  color: var(--a2);
-  font-family: ui-monospace, Consolas, monospace;
-  font-weight: 700;
+.ai-field {
+  max-width: min(100%, 45dvh);
+  margin: 0 auto;
 }
 .ai-meter {
   margin-top: 0.4rem;
-  color: var(--muted);
-  font-size: 0.8rem;
+  color: #b6c4de;
+  font-size: 0.9rem;
+  text-align: center;
   font-variant-numeric: tabular-nums;
-}
-.ai-hear .ai-line {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  white-space: pre-wrap;
 }
 .ai-steps {
   display: grid;
   gap: 0.5rem;
-  text-align: left;
 }
 .ai-steps li {
   display: flex;
@@ -2861,86 +2838,240 @@ body.is-presenting .about {
   gap: 0.25rem 1rem;
   padding: 0.5rem 0.9rem;
   border-left: 3px solid var(--a2);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  background: #070b15;
 }
 .ai-steps small {
-  color: var(--muted);
+  color: #b6c4de;
+  font-size: 0.9rem;
 }
 .ai-steps b {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 1.15rem;
 }
+.ai-turn p,
 .ai-end p {
-  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  font-size: clamp(1.2rem, 4.5vw, 1.6rem);
   font-weight: 700;
+  text-align: center;
+}
+.ai-turn b {
+  color: var(--a2);
+}
+.ai-end ul {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
 }
 .ai-end b {
   display: block;
   margin-top: 1rem;
   color: var(--a2);
-  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  font-size: 1.5rem;
+  text-align: center;
 }
-.ai-caption {
-  min-height: 3em;
-  max-width: 36rem;
-  color: #e4e4e7;
+
+/* the steps of a scene: pressed to jump, the present one told in full */
+.ai-beats {
+  display: grid;
+  gap: 0.75rem;
 }
-/* the controls stay within reach while a long scene is scrolled */
-.ai-controls {
-  z-index: 2; /* above the dark scenes' shading */
-  position: sticky;
-  bottom: 0.5rem;
+.ai-beats ol {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.35rem;
+}
+.ai-beats button {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: auto;
-  padding: 0.35rem;
-  border-radius: 999px;
-  background: rgba(8, 9, 12, 0.92);
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid #2c3a5c;
+  border-radius: 10px;
+  background: #05080f;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.ai-beats button[aria-current] {
+  border-color: var(--a2);
+  box-shadow: inset 0 0 0 1px var(--a2);
+}
+.ai-beats button b {
+  color: var(--a2);
+}
+.ai-now {
+  min-height: 3.4em;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--a2);
+  font-size: 1.05rem;
+}
+.ai-now strong {
+  display: block;
+  color: var(--a2);
+}
+.ai-beats dl {
+  display: grid;
+  gap: 0.35rem;
+  color: #c3d0e8;
+  font-size: 0.95rem;
+}
+.ai-beats dt {
+  display: inline;
+  margin-right: 0.4rem;
+  color: #cfae66;
+  font-weight: 700;
+}
+.ai-beats dd {
+  display: inline;
+}
+@media (max-width: 40rem) {
+  .ai-beats button span {
+    display: none;
+  }
+}
+
+/* a real picture, always with who made it */
+.ai-photo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 24rem;
+  margin: 0 auto;
+  border: 1px solid #222c44;
+  border-radius: 12px;
+}
+.ai-photo figcaption {
+  margin-top: 0.5rem;
+  color: #c3d0e8;
+  text-align: center;
+  font-size: 0.95rem;
+}
+.ai-photo figcaption span {
+  display: block;
+  color: #9fb0d0;
+  font-size: 0.8rem;
+}
+.ai-photo a {
+  text-decoration: underline;
+}
+
+/* the astonishing things: big figure first, then the plain sentence */
+.ai-wow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.75rem;
+}
+.ai-wow li {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid #1c2538;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #0a1020, #03050b 70%) #05080f;
+  text-align: center;
+}
+.ai-wow b {
+  display: block;
+  color: #cfae66;
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.ai-wow p {
+  margin-bottom: 0.4rem;
+}
+.ai-wow a {
+  color: #a9bbdd;
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+/* daylight in the drawings and photographs is turned down to sit with the dark page */
+.ai-stage > .ai-picture,
+.ai-photo img {
+  filter: brightness(0.8);
+}
+
+/* what really happened, and how it works */
+.ai-fact,
+.ai-more section {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid #1c2538;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #090e1c, #02040a 70%) #04070e;
+}
+.ai-fact {
+  border-color: #4a3b18;
+  background: linear-gradient(160deg, #171207, #060503 70%) #0c0a05;
+}
+.ai-fact > span,
+.ai-more h3 {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #cfae66;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.ai-more h3 {
+  color: var(--a2);
+}
+.ai-fact > b {
+  display: block;
+  color: #e8edf6;
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.ai-fact a {
+  color: #cfae66;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.ai-fact ul {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #5c4a1f;
+}
+.ai-fact li strong {
+  display: block;
+  color: #cfae66;
+  font-size: 1.4rem;
 }
 .ai-more {
   display: grid;
-  gap: 0.6rem;
-  width: min(52rem, 100%);
-  text-align: left;
-}
-@media (min-width: 52rem) {
-  .ai-more {
-    grid-template-columns: 1.5fr 1fr 1fr;
-  }
-}
-.ai-more section {
-  padding: 0.6rem 0.85rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: rgba(16, 17, 20, 0.9);
-  font-size: 0.82rem;
-}
-.ai-more h3 {
-  margin-bottom: 0.3rem;
-  color: var(--a2);
-  font-size: 0.75rem;
-  font-weight: 700;
+  gap: 0.75rem;
 }
 .ai-more ol {
   list-style: decimal;
-  padding-left: 1.1rem;
+  padding-left: 1.2rem;
 }
-.ai-field {
-  max-width: min(100%, 32dvh);
-  margin: 0 auto;
-}
-.ai-end ul {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0.9rem auto 0;
-  font-size: 0.95rem;
+
+/* the controls stay within reach while a long scene is scrolled */
+.ai-controls {
+  z-index: 2;
+  position: sticky;
+  bottom: 0.5rem;
+  display: flex;
+  align-self: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid #2c3a5c;
+  background: #000;
 }
 .ai-controls button {
   min-width: 2.75rem;
   padding: 0.4rem 0.9rem;
-  border: 1px solid var(--border);
+  border: 1px solid #34466e;
   border-radius: 999px;
+  white-space: nowrap;
   cursor: pointer;
 }
 .ai-controls button:hover:not(:disabled) {
@@ -2950,122 +3081,32 @@ body.is-presenting .about {
   opacity: 0.35;
   cursor: default;
 }
-.ai small {
-  color: var(--muted);
-  font-size: 0.7rem;
-}
-/* the dark side: everything turns to warning red, with fine lines over the room and a slow breathing shadow.
-   Nothing flashes */
-.ai[open] {
-  transition: background-color 1.2s;
-}
-.ai.is-dark {
-  --a1: #7f1d1d;
-  --a2: #ff4d4d;
-  background: radial-gradient(60rem 40rem at 50% 40%, rgba(127, 29, 29, 0.4), transparent 70%), #050102;
-}
-.ai.is-dark::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.22) 3px 4px);
-  box-shadow: inset 0 0 9rem 2rem rgba(120, 0, 0, 0.55);
-  animation: ai-breathe 3.2s ease-in-out infinite alternate;
-}
-@keyframes ai-breathe {
-  from {
-    opacity: 0.65;
+@media (max-width: 40rem) {
+  .ai-controls button {
+    padding-inline: 0.6rem;
+    font-size: 0.85rem;
   }
 }
-.ai.is-dark h2 {
-  text-shadow: 3px 0 0 rgba(255, 0, 60, 0.65), -3px 0 0 rgba(0, 200, 255, 0.45);
-}
-.ai.is-dark .ai-robot svg {
-  filter: drop-shadow(0 0 14px #ff2020);
-}
-.ai.is-dark .ai-robot {
-  scale: 1.12;
-}
-.ai.is-dark .robot-eyes circle,
-.ai.is-dark .robot-lamp {
-  fill: #ff2020;
-}
-.ai-bar li.is-dark button::before {
-  background: rgba(255, 77, 77, 0.35);
-}
-.ai-turn p {
-  min-height: 2.2em;
-  font-size: clamp(1.15rem, 4.5vw, 1.8rem);
-}
-.ai-turn b {
-  color: var(--a2);
-}
-.ai-call {
-  margin-top: 0.6rem;
-  color: #fecaca;
-  font-weight: 700;
-}
-.ai-flood {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  justify-content: center;
-  gap: 0.35rem;
-  height: min(13rem, 30dvh);
-  overflow: hidden;
-}
-.ai-flood li {
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--a2);
-  border-radius: 8px;
-  background: rgba(127, 29, 29, 0.45);
-  font-size: 0.75rem;
-}
-.ai-log {
-  display: grid;
-  gap: 0.4rem;
-  font-family: ui-monospace, Consolas, monospace;
-  font-size: 0.85rem;
-}
-.ai-log li {
-  padding: 0.4rem 0.7rem;
-  border-left: 3px solid var(--a2);
-  background: #0b0304;
-}
-.ai-log li:last-child {
-  color: var(--a2);
-  font-weight: 700;
-}
-.ai-halt {
-  margin-top: 0.7rem;
-  font-weight: 700;
+.ai small {
+  color: #93a4c4;
+  font-size: 0.8rem;
   text-align: center;
 }
 
-/* on a narrow screen the robot stands above the stage */
+/* the picture alone, as large as the screen allows; on a phone it slides sideways at a readable size */
+.ai.is-large .ai-room {
+  width: min(100%, 150dvh);
+}
+.ai.is-large :is(.ai-lead, .ai-photo, .ai-fact, .ai-more, .ai-beats dl, small) {
+  display: none;
+}
 @media (max-width: 40rem) {
-  .ai-room {
-    gap: 0.45rem;
+  .ai.is-large .ai-stage {
+    justify-items: start;
+    overflow-x: auto;
   }
-  .ai-robot {
-    width: 3.25rem;
-  }
-  .ai-more section {
-    padding: 0.45rem 0.7rem;
-    font-size: 0.78rem;
-  }
-  .ai-floor {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .ai-stage {
-    flex: none;
-    width: 100%;
-    min-height: min(14rem, 30dvh);
-    padding: 0.6rem;
+  .ai.is-large .ai-stage > .ai-picture {
+    width: 44rem;
   }
 }
 
