@@ -46,7 +46,7 @@ export async function writeFile(token: string, path: string, bytes: Uint8Array, 
     method: "PUT",
     body: JSON.stringify({ message: `admin: update ${path}`, content: toBase64(bytes), branch: BRANCH, sha }),
   });
-  if (!response.ok) throw new Error("บันทึกไม่ได้ รหัสนี้อาจไม่มีสิทธิ์เขียน");
+  if (!response.ok) throw new Error(`บันทึกไม่ได้ รหัสนี้อาจไม่มีสิทธิ์เขียน (HTTP ${response.status})`);
   return (await response.json()).content.sha;
 }
 

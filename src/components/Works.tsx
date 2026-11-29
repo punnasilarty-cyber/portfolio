@@ -64,7 +64,7 @@ export function Works() {
   const [message, setMessage] = useState("");
   // the floating editor window; closed shows the page exactly as visitors see it
   const [open, setOpen] = useState(true);
-  const [opacity, setOpacity] = useState(95);
+  const [opacity, setOpacity] = useState(100);
   const [tab, setTab] = useState<"cards" | "backup" | SiteTab>("cards");
   const [siteSha, setSiteSha] = useState<string>();
   const site = useSite();
@@ -95,7 +95,8 @@ export function Works() {
     try {
       await task();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : String(error));
+      // fetch itself only fails when the request never got an answer
+      setMessage(error instanceof TypeError ? `เชื่อมต่อ GitHub ไม่ได้ ตรวจอินเทอร์เน็ตหรือตัวบล็อกโฆษณา แล้วลองใหม่ (${error.message})` : error instanceof Error ? error.message : String(error));
     } finally {
       setBusy(false);
     }
@@ -316,6 +317,12 @@ export function Works() {
     });
   }
 
+  // a new form starts without the last save's message above it
+  function edit(what: number | SectionId) {
+    setMessage("");
+    setEditing(what);
+  }
+
   const current = typeof editing === "number" ? works?.[editing] : undefined;
   const status = (
     <p role="status" className="min-h-5 text-center text-sm text-[var(--accent-soft)]">
@@ -485,8 +492,9 @@ export function Works() {
               </button>
             ))}
           </div>
-          <div className="space-y-3 overflow-y-auto p-4">
-            {status}
+          {/* outside the scrolling part: a failed save must be seen from wherever the button was pressed */}
+          <div className={message || busy ? "editor-status" : "sr-only"}>{status}</div>
+          <div className="editor-body space-y-3 overflow-y-auto p-4">
             {/* kept mounted, so what is typed survives a look at another tab */}
             <div hidden={tab === "cards" || tab === "backup"}>
               <SiteEditor key={siteSha ?? "new"} tab={tab === "cards" || tab === "backup" ? "home" : tab} busy={busy} works={(works ?? []).map((work) => work.title)} onSave={saveSite} />
@@ -508,7 +516,7 @@ export function Works() {
                 <div key={section.id} className="space-y-2">
                   <div className="flex items-center gap-2 pt-2">
                     <h3 className="mr-auto text-sm font-bold text-[var(--accent-soft)]">{section.title}</h3>
-                    <button disabled={busy} onClick={() => setEditing(section.id)} className="solx-btn-primary shrink-0 px-3 py-1 text-xs">
+                    <button disabled={busy} onClick={() => edit(section.id)} className="solx-btn-primary shrink-0 px-3 py-1 text-xs">
                       + เพิ่ม
                     </button>
                   </div>
@@ -531,7 +539,7 @@ export function Works() {
                               <button disabled={busy || !down} onClick={() => reorder(down!)} aria-label={`เลื่อนลง ${work.title}`} className="solx-btn-ghost editor-move">
                                 ↓
                               </button>
-                              <button disabled={busy} onClick={() => setEditing(index)} className="solx-btn-ghost px-2 py-1 text-xs">
+                              <button disabled={busy} onClick={() => edit(index)} className="solx-btn-ghost px-2 py-1 text-xs">
                                 แก้ไข
                               </button>
                               <button disabled={busy} onClick={() => remove(index)} className="solx-btn-ghost px-2 py-1 text-xs">

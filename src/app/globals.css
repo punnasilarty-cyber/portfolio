@@ -4917,3 +4917,24 @@ body:has(.cv-wait) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* the editor: the result of a press stays in view, and a field scrolled to is not left under the save bar */
+.editor-status {
+  max-height: 30%;
+  flex: none;
+  overflow-y: auto;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #1a1012;
+}
+.editor-body {
+  scroll-padding-bottom: 5.5rem;
+}
+/* a phone gives the editor the whole screen */
+@media (max-width: 40rem) {
+  .editor-window {
+    inset: 0.5rem;
+    width: auto;
+    max-height: none;
+  }
+}

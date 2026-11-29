@@ -1,4 +1,4 @@
-import type { FormEvent } from "react";
+import { useRef, type FormEvent } from "react";
 import { Field, field, TwoField } from "@/components/Fields";
 import { sectionOf, sections, type SectionId, type Work } from "@/content";
 import { englishOf } from "@/i18n";
@@ -30,8 +30,10 @@ export function CardForm({
   const pictures = current ? picturesOf(current) : [];
   const documents = current ? documentsOf(current) : [];
 
+  const typed = useRef(false);
+
   return (
-    <form onSubmit={onSubmit} className="space-y-3">
+    <form onSubmit={onSubmit} onInput={() => (typed.current = true)} className="space-y-3">
       <h3 className="font-bold">{current ? `แก้ไข: ${current.title}` : "เพิ่มรายการ"}</h3>
       <label className="block text-sm">
         หมวด
@@ -110,7 +112,12 @@ export function CardForm({
         <button disabled={busy} className="solx-btn-primary px-5 py-2 text-sm">
           บันทึก
         </button>
-        <button type="button" disabled={busy} onClick={onCancel} className="solx-btn-ghost px-5 py-2 text-sm">
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => (!typed.current || window.confirm("ทิ้งสิ่งที่พิมพ์หรือเลือกไว้?")) && onCancel()}
+          className="solx-btn-ghost px-5 py-2 text-sm"
+        >
           ยกเลิก
         </button>
       </div>
