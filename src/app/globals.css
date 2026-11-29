@@ -1914,7 +1914,7 @@ div.viewer-body {
   right: 0.75rem;
   bottom: 9rem;
   z-index: 30;
-  width: 4rem;
+  width: 5rem;
 }
 .robot-body {
   display: block;
@@ -1925,28 +1925,41 @@ div.viewer-body {
 .robot:hover .robot-body {
   animation: robot-float 0.65s ease-in-out 6 alternate;
 }
-.robot-lamp,
-.robot-eyes circle {
-  fill: var(--a2);
+.robot-body svg {
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.55));
+}
+/* asleep until it has something to say; elsewhere on the site it is always awake */
+.robot-sleep,
+.robot-upward,
+.robot svg.is-up .robot-prompt,
+svg.is-up .robot-prompt {
+  display: none;
+}
+svg.is-up .robot-upward {
+  display: inline;
+}
+.robot:not(.is-speaking, :hover, :focus-within) .robot-sleep {
+  display: inline;
+}
+.robot:not(.is-speaking, :hover, :focus-within) .robot-eyes {
+  display: none;
 }
 .robot-eyes {
-  transform-origin: 32px 26.5px;
+  transform-origin: 40px 24px;
 }
-.robot-arm {
-  transform-origin: 19px 48px;
-}
-/* blinking and pointing only while it speaks: moving parts inside a drawing make the page work on every frame */
+/* blinking and hugging only while it speaks: moving parts inside a drawing make the page work on every frame */
 .robot.is-speaking .robot-eyes,
 .robot:hover .robot-eyes {
   animation: robot-blink 2s 2;
 }
-.robot.is-speaking .robot-arm,
-.robot:hover .robot-arm {
-  animation: robot-point 0.65s ease-in-out 6 alternate;
+.robot.is-speaking .robot-hands,
+.robot:hover .robot-hands {
+  animation: robot-hug 0.65s ease-in-out 6 alternate;
 }
-.robot svg.is-up .robot-arm {
-  animation: none !important;
-  rotate: 150deg;
+@keyframes robot-hug {
+  to {
+    translate: 0 -2px;
+  }
 }
 .robot p {
   position: absolute;
@@ -1996,7 +2009,7 @@ div.viewer-body {
 }
 @media (max-width: 719px) {
   .robot {
-    width: 3rem;
+    width: 4rem;
   }
   /* at the end of a narrow page its words would lie over the footer controls */
   .robot[data-at="contact"] p {
@@ -2016,11 +2029,6 @@ div.viewer-body {
   }
   95% {
     scale: 1 0.1;
-  }
-}
-@keyframes robot-point {
-  to {
-    rotate: 14deg;
   }
 }
 
@@ -5042,7 +5050,54 @@ html:is(:not([data-theme]), [data-theme="mono"])::after {
   margin-bottom: 0;
 }
 .edu:not(.is-open) .edu-list {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+/* closed, the cards are big: they reach past the page's column and each wears its crest above its name */
+@media (min-width: 900px) {
+  .edu:not(.is-open) {
+    --wide: min(86rem, 100vw - 6.5rem);
+    width: var(--wide);
+    margin-inline: calc((100% - var(--wide)) / 2);
+  }
+}
+@media (min-width: 1100px) {
+  .edu:not(.is-open) .edu-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.edu:not(.is-open) .edu-card {
+  padding: 2rem 1.75rem;
+  font-size: 1.05rem;
+}
+.edu:not(.is-open) .edu-school {
+  flex-direction: column;
+  margin-block: 1.5rem 0.75rem;
+  text-align: center;
+}
+.edu:not(.is-open) .edu-logo {
+  width: 9rem;
+  height: 9rem;
+}
+.edu:not(.is-open) .edu-school h3 {
+  font-size: min(2.1rem, 9cqi);
+}
+.edu:not(.is-open) .edu-tried {
+  font-size: 1.05rem;
+}
+/* a school's name stays on one line: it shrinks with its card before it would break (Thai; English may wrap) */
+.edu-card {
+  container-type: inline-size;
+}
+.edu-school h3 {
+  min-width: 0;
+  line-height: 1.4;
+}
+html:not([lang="en"]) .edu-school h3 {
+  font-size: min(1.5rem, calc((100cqi - 7rem) / 10));
+  white-space: nowrap;
+}
+html:not([lang="en"]) .edu:not(.is-open) .edu-school h3 {
+  font-size: min(2.1rem, 9cqi);
 }
 .edu:not(.is-open) :is(.edu-stop, .edu-card) {
   height: 100%;
@@ -5056,4 +5111,14 @@ html:is(:not([data-theme]), [data-theme="mono"])::after {
 }
 .edu-tabs button[aria-pressed="true"]:hover {
   color: #fff;
+}
+/* on the narrowest phones the crest stands above the name even with a panel open, so the name stays readable */
+@container (max-width: 17.5rem) {
+  .edu-school {
+    flex-direction: column;
+    text-align: center;
+  }
+  html:not([lang="en"]) .edu .edu-school h3 {
+    font-size: min(1.4rem, 9cqi);
+  }
 }

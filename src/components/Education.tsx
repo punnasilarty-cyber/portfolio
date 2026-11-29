@@ -82,7 +82,9 @@ export function Education() {
     const timing = { duration: 600, easing: "cubic-bezier(0.3, 0.9, 0.25, 1)" };
     const slides = cards.map((card, i) => {
       const now = card.getBoundingClientRect();
-      return card.animate([{ translate: `${before[i].x - now.x}px ${before[i].y - now.y}px` }, { translate: "0px 0px" }], timing);
+      // from its old place and size: one scale for both directions, so the words are never squashed
+      const from = { translate: `${before[i].x - now.x}px ${before[i].y - now.y}px`, scale: String(before[i].width / now.width), transformOrigin: "0 0" };
+      return card.animate([from, { translate: "0px 0px", scale: "1", transformOrigin: "0 0" }], timing);
     });
     if (opening) edu.querySelector(id === "route" ? ".edu-route-view" : ".edu-stage")?.animate([{ opacity: 0, translate: "-3rem 0" }, { opacity: 1, translate: "0 0" }], timing);
     // the learning route picked its year while the cards were still on their way; have it look again
@@ -135,7 +137,7 @@ export function Education() {
               </p>
               {stop.program && <p className="edu-program">{t(stop.program)}</p>}
               <p className="mt-1 text-sm text-[var(--muted)]">{english ? `Academic years ${englishPeriod(stop.period)}` : `ปีการศึกษา ${stop.period}`}</p>
-              <div className="mt-4 flex items-center gap-4">
+              <div className="edu-school mt-4 flex items-center gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element -- a static export serves images as they are */}
                 {stop.logo && <img src={base + stop.logo} alt={english ? `Crest of ${t(stop.school)}` : `ตรา${stop.school}`} className="edu-logo" />}
                 <h3 className="text-xl font-bold sm:text-2xl">{t(stop.school)}</h3>
