@@ -23,6 +23,8 @@ export const EN: Record<string, string> = {
   "เทคโนโลยี": "Technology",
   "ส่องดูว่าเว็บนี้สร้างด้วยอะไร": "See what this site is made of",
 
+  ดาวน์โหลด: "Download",
+
   // เมนูและหน้าแรก
   หน้าแรก: "Home",
   ประวัติการศึกษา: "Education",

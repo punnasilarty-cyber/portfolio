@@ -1642,14 +1642,6 @@ div.viewer-body {
   opacity: 1;
 }
 
-.download-all {
-  display: grid;
-  justify-items: center;
-  gap: 0.4rem;
-  margin: -1rem 0 2rem;
-  font-size: 0.8rem;
-  color: var(--accent-soft);
-}
 
 /* the editor's tabs, paired boxes and list entries */
 .editor-tabs {
@@ -4734,4 +4726,12 @@ body:has(.helper) :is(.robot, .to-top) {
 /* the way out of easy reading steps aside for the helper bar and the lens */
 body:has(.helper, .xray) .easy-off {
   display: none;
+}
+
+/* each document with its download beside it */
+.detail-body li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-width: 100%;
 }

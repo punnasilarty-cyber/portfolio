@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { documentsOf, filesOf, unusedFiles } from "../src/items.ts";
-import { addressOf } from "../src/items.ts";
+import { addressOf, pictureName } from "../src/items.ts";
 import { defaultSite, fromDraft, readSite, toDraft } from "../src/site.ts";
 import { toEnglish } from "../src/translations.ts";
 
@@ -82,4 +82,9 @@ test("a file saved before stories existed still shows them, and a skill needs a 
   const value = draft();
   value.learning.skills[0].name.th = "";
   assert.throws(() => fromDraft(value), /ทักษะที่ 1/);
+});
+
+test("a downloaded picture is named after its item", () => {
+  assert.equal(pictureName("แผ่นพับ: รักษ์น้ำ", 0, "/portfolio/works/123.png"), "แผ่นพับ- รักษ์น้ำ 1.png");
+  assert.equal(pictureName("a/b", 2, "blob:xyz"), "a-b 3.jpg");
 });

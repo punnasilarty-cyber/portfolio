@@ -7,7 +7,7 @@ import { Viewer, type Shown } from "@/components/Viewer";
 import { sectionOf, type Work } from "@/content";
 import { grow } from "@/grow";
 import { useLang } from "@/i18n";
-import { documentsOf, picturesOf } from "@/items";
+import { documentsOf, nameOf, picturesOf } from "@/items";
 import { fileKindOf, viewOf } from "@/viewer";
 
 export function WorkCard({ work, pictureUrl }: { work: Work; pictureUrl: (path: string) => string }) {
@@ -81,6 +81,12 @@ export function WorkCard({ work, pictureUrl }: { work: Work; pictureUrl: (path: 
                   {link && (
                     <a href={link} onClick={(event) => openFile(event, link, t(work.title))} target="_blank" rel="noopener noreferrer" className="solx-btn-ghost px-4 py-2 text-sm">
                       {t("เปิดดู")}
+                    </a>
+                  )}
+                  {link && kind && (
+                    <a href={link} download={nameOf(link)} aria-label={`${t("ดาวน์โหลด")} ${t(work.title)}`} className="solx-btn-ghost px-4 py-2 text-sm">
+                      <span aria-hidden="true">↓ </span>
+                      {t("ดาวน์โหลด")}
                     </a>
                   )}
                   <button type="button" onClick={openDetails} aria-label={`${t("รายละเอียด")} ${t(work.title)}`} className="solx-btn-ghost px-4 py-2 text-sm">
@@ -184,6 +190,9 @@ export function WorkCard({ work, pictureUrl }: { work: Work; pictureUrl: (path: 
                     <li key={file.link}>
                       <a href={file.link} onClick={(event) => openFile(event, file.link, file.name)} target="_blank" rel="noopener noreferrer" className="solx-btn-ghost px-3 py-2 text-sm">
                         <b>{fileKindOf(file.link)}</b> {file.name}
+                      </a>
+                      <a href={file.link} download={nameOf(file.link)} aria-label={`${t("ดาวน์โหลด")} ${file.name}`} title={t("ดาวน์โหลด")} className="solx-btn-ghost px-3 py-2 text-sm">
+                        ↓
                       </a>
                     </li>
                   ))}

@@ -106,11 +106,6 @@ export const NOTES: Record<string, Note[]> = {
     ["setEnglish(!english)", "สลับภาษา", "Switches language"],
     ['window.dispatchEvent(new Event("view-change"))', "ความยาวข้อความเปลี่ยน จึงให้วัดอนิเมชันใหม่", "Text lengths changed, so scroll motion is measured again"],
   ],
-  "DownloadAll.tsx": [
-    ["for (const [i, file] of files.entries())", "ดึงไฟล์ทีละไฟล์ และนับให้เห็น", "Fetches the files one at a time, counting"],
-    ["zip(packed)", "รวมเป็น ZIP ในเบราว์เซอร์เอง", "Packs the ZIP in the browser itself"],
-    ["link.click()", "กดลิงก์ให้อัตโนมัติเพื่อบันทึกไฟล์", "Presses a link to save the file"],
-  ],
   "Education.tsx": [
     ["const VIEWS = [", "มุมมองสองแบบ: เส้นทาง และโมเดลโรงเรียน", "Two views: the path and the models"],
     ["<LearningRoute onStage={setReading} />", "เส้นทางบอกกลับว่าอ่านถึงช่วงไหน", "The path reports which stage is read"],

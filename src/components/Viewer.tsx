@@ -2,6 +2,7 @@ import { useState } from "react";
 import { PdfPages } from "@/components/PdfPages";
 import { fly, grow } from "@/grow";
 import { useLang } from "@/i18n";
+import { nameOf, pictureName } from "@/items";
 import type { View } from "@/viewer";
 
 export type Shown = View & { title: string; /** where the file itself lives */ href: string; /** all the pictures to step through */ gallery?: string[]; /** a line under each picture */ captions?: string[]; /** the picture to open on */ start?: number; /** the card the window grows out of and shrinks back into */ from?: Element | null };
@@ -55,6 +56,9 @@ export function Viewer({ shown, onClose }: { shown: Shown; onClose: () => void }
         <p>{shown.title}</p>
         <a href={gallery ? picture : shown.href} target="_blank" rel="noopener noreferrer" className="solx-btn-ghost px-3 py-1.5 text-xs">
           {t("เปิดแท็บใหม่")}
+        </a>
+        <a href={gallery ? picture : shown.href} download={shown.kind === "image" ? pictureName(shown.title, at, picture) : nameOf(shown.href)} className="solx-btn-ghost px-3 py-1.5 text-xs">
+          {t("ดาวน์โหลด")}
         </a>
         <button autoFocus onClick={(event) => close(event.currentTarget.closest("dialog")!)} className="solx-btn-primary px-4 py-1.5 text-xs">
           {t("ปิด")}

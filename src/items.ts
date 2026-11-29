@@ -39,6 +39,9 @@ export function nameOf(link: string): string {
   }
 }
 
+/** the name a picture is saved under: the item's title and its number, since stored pictures are only numbered */
+export const pictureName = (title: string, at: number, address: string) => safeName(`${title} ${at + 1}${/.(jpe?g|png|webp|gif)(?=$|[?#])/i.exec(address)?.[0] ?? ".jpg"}`);
+
 /** an item's documents: the main link when it is a file, then the others */
 export function documentsOf(work: Work): { link: string; name: string }[] {
   const main = work.link && fileKindOf(work.link) ? [{ link: work.link, name: nameOf(work.link) }] : [];

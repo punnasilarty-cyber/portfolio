@@ -245,17 +245,6 @@ export const PARTS: Part[] = [
     },
   },
   {
-    find: ".download-all",
-    th: ["ดาวน์โหลดทั้งชุด","รวมทุกไฟล์เป็น ZIP ในเบราว์เซอร์"],
-    en: ["Download all","Packs every file into a ZIP in the browser"],
-    file: "DownloadAll.tsx",
-    tech: ["Fetch API","ZIP","Blob"],
-    steps: {
-      th: ["ดึงไฟล์ทีละไฟล์และนับให้เห็น","เขียนไฟล์ ZIP ด้วยโค้ดของเว็บเอง","ส่งให้เบราว์เซอร์บันทึกลงเครื่อง"],
-      en: ["Fetches the files one by one","Writes the ZIP with the site's own code","Hands it to the browser to save"],
-    },
-  },
-  {
     find: ".edu-tabs",
     th: ["สลับมุมมอง","เลือกเส้นทางการเรียนรู้หรือโมเดลโรงเรียน"],
     en: ["View switch","The learning path or the school models"],
