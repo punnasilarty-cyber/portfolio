@@ -55,11 +55,7 @@
       "level": "มัธยมศึกษาปีที่ 1–3",
       "school": "โรงเรียนสุรวิทยาคาร",
       "period": "2566 – 2568",
-      "tried": [
-        "ใช้คอมค้นหาข้อมูลและเรียนรู้ด้วยตัวเอง",
-        "เคยลองเขียนโปรแกรม",
-        "ช่วยเพื่อนหรือคนในบ้านแก้ปัญหาคอมและมือถือ"
-      ],
+      "tried": [],
       "why": "",
       "current": false,
       "website": "https://sura.ac.th/",
@@ -146,9 +142,6 @@
     "โรงเรียนสังขะวิทยาคม": "Sangkha Witthayakhom School",
     "มัธยมศึกษาปีที่ 1–3": "Lower secondary, Mattayom 1–3",
     "โรงเรียนสุรวิทยาคาร": "Surawittayakarn School",
-    "ใช้คอมค้นหาข้อมูลและเรียนรู้ด้วยตัวเอง": "Used a computer to find information and teach myself",
-    "เคยลองเขียนโปรแกรม": "Tried writing programs",
-    "ช่วยเพื่อนหรือคนในบ้านแก้ปัญหาคอมและมือถือ": "Helped friends and family with computer and phone problems",
     "คติพจน์": "Motto:",
     "มัธยมศึกษาปีที่ 4–6": "Upper secondary, Mattayom 4–6",
     "สายการเรียน วิทย์–เทคโนโลยี": "Science–Technology programme",
