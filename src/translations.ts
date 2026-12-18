@@ -4,6 +4,7 @@
 const KIND = "IS2 · Semester 2, academic year 2026";
 
 export const EN: Record<string, string> = {
+  "ดูพอร์ตเวอร์ชันใหม่ (v2)": "See the new portfolio (v2)",
   // เส้นทางการเรียนรู้
   "ชอบเล่นเกมในคอมและมือถือ": "Enjoyed games on computer and phone",
   "ชอบวิชาคณิตและวิทยาศาสตร์": "Liked maths and science",
