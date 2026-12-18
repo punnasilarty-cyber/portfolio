@@ -193,7 +193,7 @@ export default function HomePage() {
       <ToTop />
       <ButtonLean />
       <Deck />
-      <Robot />
+      {SHOWS && <Robot />}
       {SHOWS && <Heaven />}
       {SHOWS && <Matrix />}
       {SHOWS && <Palette />}
