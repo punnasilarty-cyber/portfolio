@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { openHeaven } from "@/components/Heaven";
-import { onFeature, openFeature, type Feature } from "@/features";
+import { onFeature, openFeature, SHOWS, type Feature } from "@/features";
 import { setEnglish, useLang } from "@/i18n";
 import { setTheme, THEME_NAMES, THEMES } from "@/theme";
 
@@ -58,6 +58,8 @@ const GROUPS: { th: string; en: string; entries: Entry[] }[] = [
   },
 ];
 
+const shown = SHOWS ? GROUPS : GROUPS.map((group) => ({ ...group, entries: group.entries.filter((entry) => entry.open === "xray") })).filter((group) => group.entries.length);
+
 /** every feature of the site in one place */
 export function Menu() {
   const { english } = useLang();
@@ -89,7 +91,7 @@ export function Menu() {
           {english ? "Close" : "ปิด"}
         </button>
       </header>
-      {GROUPS.map((group) => (
+      {shown.map((group) => (
         <section key={group.en}>
           <h4>{english ? group.en : group.th}</h4>
           <div className="menu-grid">

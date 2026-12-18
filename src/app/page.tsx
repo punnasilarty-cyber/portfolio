@@ -28,7 +28,7 @@ import { Palette } from "@/components/Palette";
 import { Present } from "@/components/Present";
 import { Psychic } from "@/components/Psychic";
 import { Secrets } from "@/components/Secrets";
-import { openFeature } from "@/features";
+import { openFeature, SHOWS } from "@/features";
 import { LangToggle } from "@/components/LangToggle";
 import { Loader } from "@/components/Loader";
 import { SectionDots } from "@/components/SectionDots";
@@ -73,12 +73,16 @@ export default function HomePage() {
                 <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
               </svg>
             </button>
-            <button type="button" onClick={() => openFeature("palette")} aria-label={english ? "Search and commands (Ctrl+K)" : "ค้นหาและคำสั่ง (Ctrl+K)"} title="Ctrl+K" className="palette-open">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="6.5" />
-                <path d="m16 16 4.5 4.5" />
-              </svg>
-            </button>
+            {SHOWS && (
+              <>
+                <button type="button" onClick={() => openFeature("palette")} aria-label={english ? "Search and commands (Ctrl+K)" : "ค้นหาและคำสั่ง (Ctrl+K)"} title="Ctrl+K" className="palette-open">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
+              </button>
+              </>
+            )}
             <ThemeToggle />
             <LangToggle />
           </div>
@@ -117,12 +121,16 @@ export default function HomePage() {
         <section className="about">
           <div className="about-side">
             <h2>{t("เกี่ยวกับฉัน")}</h2>
-            <button type="button" onClick={() => openFeature("present")} className="solx-btn-ghost px-4 py-2 text-sm">
-              {english ? "Present" : "โหมดนำเสนอ"}
-            </button>
-            <button type="button" onClick={() => openFeature("ai")} className="solx-btn-ghost px-4 py-2 text-sm">
-              {english ? "What AI can do" : "AI ทำอะไรได้"}
-            </button>
+            {SHOWS && (
+              <>
+                <button type="button" onClick={() => openFeature("present")} className="solx-btn-ghost px-4 py-2 text-sm">
+                {english ? "Present" : "โหมดนำเสนอ"}
+              </button>
+              <button type="button" onClick={() => openFeature("ai")} className="solx-btn-ghost px-4 py-2 text-sm">
+                {english ? "What AI can do" : "AI ทำอะไรได้"}
+              </button>
+              </>
+            )}
             <a href={`${base}/summary.html`} className="solx-btn-ghost px-4 py-2 text-sm">
               {english ? "One-page summary (PDF)" : "สรุปหน้าเดียว (PDF)"}
             </a>
@@ -186,24 +194,24 @@ export default function HomePage() {
       <ButtonLean />
       <Deck />
       <Robot />
-      <Heaven />
-      <Matrix />
-      <Palette />
-      <Present />
-      <AiShow />
+      {SHOWS && <Heaven />}
+      {SHOWS && <Matrix />}
+      {SHOWS && <Palette />}
+      {SHOWS && <Present />}
+      {SHOWS && <AiShow />}
       <Menu />
-      <Blackhole />
-      <Psychic />
-      <Blast />
-      <Glass />
-      <Hack />
-      <Universe />
-      <Teach />
+      {SHOWS && <Blackhole />}
+      {SHOWS && <Psychic />}
+      {SHOWS && <Blast />}
+      {SHOWS && <Glass />}
+      {SHOWS && <Hack />}
+      {SHOWS && <Universe />}
+      {SHOWS && <Teach />}
       <Xray />
-      <Tour />
-      <ReadAloud />
-      <Voice />
-      <Easy />
+      {SHOWS && <Tour />}
+      {SHOWS && <ReadAloud />}
+      {SHOWS && <Voice />}
+      {SHOWS && <Easy />}
 
       {/* the extra bottom room keeps the corner button off the text */}
       <footer className="bg-[#18181b] px-5 pt-6 pb-20 text-center text-xs text-[var(--muted)]">
@@ -213,8 +221,8 @@ export default function HomePage() {
           <input id="calm" type="checkbox" /> {t("หยุดแอนิเมชัน")}
         </label>
         <Offline />
-        <Terminal />
-        <Secrets />
+        {SHOWS && <Terminal />}
+        {SHOWS && <Secrets />}
       </footer>
     </>
   );

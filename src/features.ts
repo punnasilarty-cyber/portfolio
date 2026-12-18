@@ -2,6 +2,9 @@
 
 export type Feature = "palette" | "card" | "present" | "secrets" | "matrix" | "blackhole" | "menu" | "terminal" | "ai" | "psychic" | "glass" | "hack" | "universe" | "rewind" | "blast" | "xray" | "teach" | "tour" | "read" | "voice" | "easy";
 
+/** false keeps the playful features off the page; X-ray stays. Set true to bring them back */
+export const SHOWS: boolean = false;
+
 export const openFeature = (name: Feature) => window.dispatchEvent(new CustomEvent("feature", { detail: name }));
 
 /** calls `run` whenever the feature is asked for; returns the way to stop listening */
