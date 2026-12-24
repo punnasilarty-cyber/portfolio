@@ -13,6 +13,9 @@ const VIEWS = [
   { id: "model", label: "โมเดลโรงเรียน", note: "ผังจำลองจากแผนผังโรงเรียน ภาพมุมสูง และภาพถ่ายดาวเทียม ย่อส่วนและมีบางจุดเป็นการประมาณ" },
 ] as const;
 
+/** false hides the school models for now; set true to bring the tab back */
+const SCHOOL_MODELS: boolean = false;
+
 /** where the schooling happened: the learning route or school models, then a card per stage (see motion.ts) */
 export function Education() {
   const { education } = useSite();
@@ -95,7 +98,7 @@ export function Education() {
     <div ref={box} className={["edu", view && "is-open", view === "route" && "edu--route"].filter(Boolean).join(" ")}>
       <figure className="edu-stage-wrap">
         <div role="group" aria-label={t("เลือกมุมมอง")} className="edu-tabs">
-          {VIEWS.map(({ id, label }) => (
+          {VIEWS.filter(({ id }) => SCHOOL_MODELS || id !== "model").map(({ id, label }) => (
             <button key={id} type="button" aria-pressed={view === id} aria-expanded={view === id} onClick={() => toggle(id)}>
               {t(label)}
               <span aria-hidden="true">{view === id ? "✕" : "＋"}</span>

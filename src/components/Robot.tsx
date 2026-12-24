@@ -7,7 +7,7 @@ import { useLang } from "@/i18n";
 
 const SAY: Record<string, { th: string; en: string }> = {
   top: { th: "สวัสดีครับ กดผมเพื่อไปต่อ", en: "Hello! Press me to move on" },
-  education: { th: "การเรียนของผม ลองกดเปิดเส้นทางหรือโมเดลโรงเรียน", en: "My schooling. Open the path or the models" },
+  education: { th: "การเรียนของผม ลองกดเปิดเส้นทางการเรียนรู้", en: "My schooling. Open the learning path" },
   is2: { th: "โครงงาน IS กด “รายละเอียด” ได้", en: "The IS project. Press “Details”" },
   activities: { th: "กิจกรรมของผม", en: "My activities" },
   certificates: { th: "เกียรติบัตร", en: "Certificates" },

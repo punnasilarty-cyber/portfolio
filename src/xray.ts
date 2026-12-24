@@ -246,8 +246,8 @@ export const PARTS: Part[] = [
   },
   {
     find: ".edu-tabs",
-    th: ["สลับมุมมอง","เลือกเส้นทางการเรียนรู้หรือโมเดลโรงเรียน"],
-    en: ["View switch","The learning path or the school models"],
+    th: ["สลับมุมมอง","กดเปิดเส้นทางการเรียนรู้"],
+    en: ["View switch","Open the learning path"],
     file: "Education.tsx",
     tech: ["React"],
     steps: {
